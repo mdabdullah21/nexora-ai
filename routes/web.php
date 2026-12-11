@@ -44,3 +44,9 @@ Route::post('/ai/approvals/{approval}', [NexoraController::class, 'updateApprova
 
 Route::get('/announcements', [WorkspaceController::class, 'announcements'])->name('announcements.index');
 Route::get('/notifications', [WorkspaceController::class, 'notifications'])->name('notifications.index');
+Route::get('/departments', [WorkspaceController::class, 'departments'])->name('departments.index');
+Route::get('/audit-log', [WorkspaceController::class, 'auditLog'])->name('audit.index');
+Route::get('/settings', [WorkspaceController::class, 'settings'])->name('settings.index');
+Route::get('/ai/insights', [WorkspaceController::class, 'aiInsights'])->name('ai.insights');
+Route::get('/projects/{id}', [WorkspaceController::class, 'projectDetail'])->name('projects.show');
+Route::get('/landing', [WorkspaceController::class, 'landing'])->name('landing');

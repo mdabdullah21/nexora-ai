@@ -11,6 +11,7 @@ $nav = [
     ]],
     ['group' => 'People', 'items' => [
         ['key' => 'teams', 'label' => 'Teams', 'url' => route('teams.index')],
+        ['key' => 'departments', 'label' => 'Departments', 'url' => route('departments.index')],
         ['key' => 'attendance', 'label' => 'Attendance', 'url' => route('attendance.index')],
         ['key' => 'leave', 'label' => 'Leave', 'url' => route('leave.index'), 'badge' => '4'],
         ['key' => 'employees', 'label' => 'Employees', 'url' => route('employees.index')],
@@ -23,11 +24,14 @@ $nav = [
     ['group' => 'NEXORA AI', 'items' => [
         ['key' => 'assistant', 'label' => 'AI Assistant', 'url' => route('ai.assistant')],
         ['key' => 'approvals', 'label' => 'AI Approvals', 'url' => route('ai.approvals'), 'badge' => '3'],
+        ['key' => 'insights', 'label' => 'AI Insights', 'url' => route('ai.insights')],
     ]],
     ['group' => 'Company', 'items' => [
         ['key' => 'announcements', 'label' => 'Announcements', 'url' => route('announcements.index')],
         ['key' => 'notifications', 'label' => 'Notifications', 'url' => route('notifications.index'), 'badge' => '5'],
+        ['key' => 'audit', 'label' => 'Audit Log', 'url' => route('audit.index')],
         ['key' => 'users', 'label' => 'Users & Roles', 'url' => route('users.index')],
+        ['key' => 'settings', 'label' => 'Settings', 'url' => route('settings.index')],
         ['key' => 'profile', 'label' => 'Profile', 'url' => route('profile')],
     ]],
 ];

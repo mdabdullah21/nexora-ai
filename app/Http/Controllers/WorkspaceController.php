@@ -105,4 +105,49 @@ class WorkspaceController extends Controller
 
         return view('pages.notifications', compact('notifications'));
     }
+
+    public function departments()
+    {
+        $departments = Employee::selectRaw('department, count(*) as total')->groupBy('department')->get();
+        return view('pages.departments', compact('departments'));
+    }
+
+    public function auditLog()
+    {
+        $logs = [
+            ['time' => '10:44 AM', 'actor' => 'Md. Abdullah', 'action' => 'Logged in as Super Admin', 'target' => 'Auth'],
+            ['time' => '09:12 AM', 'actor' => 'NEXORA AI', 'action' => 'Proposed Action A-1042 (6 task reassignments)', 'target' => 'AI Approvals'],
+            ['time' => '09:04 AM', 'actor' => 'Farhana Akter', 'action' => 'Approved leave for Nusrat Jahan (3 days)', 'target' => 'Leave'],
+            ['time' => 'Yesterday', 'actor' => 'Nasim Ahmed', 'action' => 'Moved Checkout API to Review', 'target' => 'Project Atlas'],
+            ['time' => 'Yesterday', 'actor' => 'Tanvir Islam', 'action' => 'Added deal FinEdge BD (৳ 13.5 L)', 'target' => 'CRM'],
+        ];
+
+        return view('pages.audit_log', compact('logs'));
+    }
+
+    public function settings()
+    {
+        return view('pages.settings');
+    }
+
+    public function aiInsights()
+    {
+        $insights = [
+            ['title' => 'Delivery Monday Late Pattern', 'impact' => 'High', 'detail' => 'Late check-ins in Team B increased 18% on Mondays over 90 days.'],
+            ['title' => 'Project Atlas Schedule Risk', 'impact' => 'High', 'detail' => '6 overdue tasks are concentrated on 2 engineers. Rebalancing recovers ~9 days.'],
+            ['title' => 'Leave Burnout Alert', 'impact' => 'Medium', 'detail' => 'Nasim Ahmed has not taken leave since August.'],
+        ];
+
+        return view('ai.insights', compact('insights'));
+    }
+
+    public function projectDetail(int $id = 1)
+    {
+        return view('pages.project_detail', ['id' => $id]);
+    }
+
+    public function landing()
+    {
+        return view('pages.landing');
+    }
 }
