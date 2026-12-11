@@ -30,6 +30,8 @@ Route::get('/employees', [NexoraController::class, 'employees'])->name('employee
 Route::post('/employees', [NexoraController::class, 'storeEmployee'])->name('employees.store');
 Route::get('/employees/{employee}', [NexoraController::class, 'showEmployee'])->name('employees.show');
 Route::post('/employees/{employee}/documents', [NexoraController::class, 'updateEmployeeDocuments'])->name('employees.documents');
+Route::post('/employees/{employee}/documents/{docKey}/upload', [NexoraController::class, 'uploadEmployeeDocument'])->name('employees.documents.upload');
+Route::get('/employees/{employee}/documents/{docKey}/view', [NexoraController::class, 'viewEmployeeDocument'])->name('employees.documents.view');
 
 Route::get('/crm', [NexoraController::class, 'crm'])->name('crm.index');
 Route::post('/crm', [NexoraController::class, 'storeDeal'])->name('crm.store');

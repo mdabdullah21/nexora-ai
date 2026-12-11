@@ -192,6 +192,35 @@ class NexoraController extends Controller
         return back()->with('success', 'Employee document checklist updated.');
     }
 
+    public function uploadEmployeeDocument(Request $request, Employee $employee, string $docKey)
+    {
+        $requiredDocs = Employee::requiredDocuments();
+        abort_unless(array_key_exists($docKey, $requiredDocs), 404);
+
+        $request->validate([
+            'file' => 'required|file|mimes:pdf,jpg,jpeg,png,doc,docx|max:5120',
+        ]);
+
+        $path = $request->file('file')->store("employee_docs/{$employee->id}", 'public');
+        $docs = $employee->documents ?? [];
+        $docs[$docKey] = $path;
+        $employee->update(['documents' => $docs]);
+
+        return back()->with('success', $requiredDocs[$docKey] . ' uploaded successfully.');
+    }
+
+    public function viewEmployeeDocument(Employee $employee, string $docKey)
+    {
+        $docs = $employee->documents ?? [];
+        $val = $docs[$docKey] ?? null;
+
+        if (is_string($val) && file_exists(storage_path('app/public/' . $val))) {
+            return response()->file(storage_path('app/public/' . $val));
+        }
+
+        abort(404, 'Document file not uploaded yet.');
+    }
+
     public function attendance()
     {
         $records = AttendanceRecord::with('employee')->orderBy('id')->get();

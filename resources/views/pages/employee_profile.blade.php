@@ -21,6 +21,9 @@
     @if(session('success'))
         <div style="padding:12px 16px;border-radius:12px;background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;font-size:14px;font-weight:600">{{ session('success') }}</div>
     @endif
+    @if($errors->any())
+        <div style="padding:12px 16px;border-radius:12px;background:#FEF2F2;border:1px solid #FECACA;color:#B91C1C;font-size:14px;font-weight:600">{{ $errors->first() }}</div>
+    @endif
 
     <div class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px">
         <div style="display:flex;justify-content:space-between;align-items:center">
@@ -33,26 +36,35 @@
     </div>
 
     <div class="card" style="padding:22px">
-        <h2 class="h" style="font-size:18px;font-weight:600;margin-bottom:14px">Required Office Documents Checklist</h2>
-        <form method="POST" action="{{ route('employees.documents', $employee) }}" style="display:flex;flex-direction:column;gap:10px">
-            @csrf
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
-                @foreach($requiredDocs as $key => $label)
-                    @php $has = !empty($docs[$key]); @endphp
-                    <label style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid {{ $has ? '#A7F3D0' : '#E6E8EE' }};border-radius:12px;cursor:pointer;background:{{ $has ? '#ECFDF5' : '#FAFBFC' }}">
-                        <span style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#0F172A">
-                            <input type="checkbox" name="docs[]" value="{{ $key }}" {{ $has ? 'checked' : '' }} style="width:16px;height:16px">
-                            {{ $label }}
-                        </span>
+        <h2 class="h" style="font-size:18px;font-weight:600;margin-bottom:14px">Submit &amp; View Office Documents</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px">
+            @foreach($requiredDocs as $key => $label)
+                @php
+                    $val = $docs[$key] ?? false;
+                    $has = !empty($val);
+                    $hasFile = is_string($val);
+                @endphp
+                <div style="padding:14px;border:1px solid {{ $has ? '#A7F3D0' : '#E6E8EE' }};border-radius:12px;display:flex;flex-direction:column;gap:10px;background:{{ $has ? 'rgba(16,185,129,0.06)' : 'transparent' }}">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                        <span style="font-size:14px;font-weight:600">{{ $label }}</span>
                         <span class="pill" style="background:{{ $has ? '#059669' : '#FEF2F2' }};color:{{ $has ? '#fff' : '#B91C1C' }};font-size:11px">
                             {{ $has ? 'Submitted' : 'Missing' }}
                         </span>
-                    </label>
-                @endforeach
-            </div>
-            <div style="margin-top:10px">
-                <button type="submit" class="btn btn-p">Save Checklist</button>
-            </div>
-        </form>
+                    </div>
+
+                    <form method="POST" action="{{ route('employees.documents.upload', [$employee, $key]) }}" enctype="multipart/form-data" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                        @csrf
+                        <input type="file" name="file" required accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" style="font-size:12px;flex:1;min-width:140px">
+                        <button type="submit" class="btn btn-p" style="height:32px;padding:0 12px;font-size:12px">Upload</button>
+                    </form>
+
+                    @if($hasFile)
+                        <a href="{{ route('employees.documents.view', [$employee, $key]) }}" target="_blank" class="btn" style="height:32px;padding:0 12px;font-size:12px;justify-content:center">
+                            📄 View Submitted Paper
+                        </a>
+                    @endif
+                </div>
+            @endforeach
+        </div>
     </div>
 @endsection
