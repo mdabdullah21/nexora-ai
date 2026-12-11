@@ -33,34 +33,51 @@
     </div>
 
     <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
-        <section class="card" style="grid-column:span 2;padding:0;overflow:hidden">
-            <div style="padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #EEF0F4">
-                <h2 class="h" style="font-size:17px;font-weight:600">Leave waiting for HR</h2>
-                <a href="{{ route('leave.index') }}" style="font-size:13px;font-weight:600">Open leave</a>
-            </div>
-            @forelse($leave as $r)
-                <div style="padding:14px 20px;border-bottom:1px solid #F0F1F5;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-                    <span style="width:36px;height:36px;border-radius:999px;background:#EEF0FF;color:#4338CA;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">{{ $r->employee->initials }}</span>
-                    <span style="flex:1 1 220px;display:flex;flex-direction:column">
-                        <span style="font-size:14px;font-weight:600">{{ $r->employee->name }} <span class="muted" style="font-weight:500">· {{ $r->employee->team }}</span></span>
-                        <span class="muted" style="font-size:12px">{{ $r->date_range }} · {{ $r->days }} {{ $r->days === 1 ? 'day' : 'days' }} · approved by team leader</span>
-                    </span>
-                    <span class="pill" style="background:#F1F5F9;color:#334155">{{ $r->type }}</span>
-                    <form method="POST" action="{{ route('leave.update', $r) }}" style="display:inline">
-                        @csrf
-                        <input type="hidden" name="status" value="rejected">
-                        <button type="submit" class="btn" style="height:34px;padding:0 12px;font-size:13px">Reject</button>
-                    </form>
-                    <form method="POST" action="{{ route('leave.update', $r) }}" style="display:inline">
-                        @csrf
-                        <input type="hidden" name="status" value="approved">
-                        <button type="submit" class="btn btn-p" style="height:34px;padding:0 12px;font-size:13px">Approve</button>
-                    </form>
+        @if(($role ?? 'hr') !== 'employee')
+            <section class="card" style="grid-column:span 2;padding:0;overflow:hidden">
+                <div style="padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #EEF0F4">
+                    <h2 class="h" style="font-size:17px;font-weight:600">Leave waiting for HR</h2>
+                    <a href="{{ route('leave.index') }}" style="font-size:13px;font-weight:600">Open leave</a>
                 </div>
-            @empty
-                <div style="padding:24px 20px;color:#5B6475;font-size:14px">All pending leave requests have been reviewed.</div>
-            @endforelse
-        </section>
+                @forelse($leave as $r)
+                    <div style="padding:14px 20px;border-bottom:1px solid #F0F1F5;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+                        <span style="width:36px;height:36px;border-radius:999px;background:#EEF0FF;color:#4338CA;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">{{ $r->employee->initials }}</span>
+                        <span style="flex:1 1 220px;display:flex;flex-direction:column">
+                            <span style="font-size:14px;font-weight:600">{{ $r->employee->name }} <span class="muted" style="font-weight:500">· {{ $r->employee->team }}</span></span>
+                            <span class="muted" style="font-size:12px">{{ $r->date_range }} · {{ $r->days }} {{ $r->days === 1 ? 'day' : 'days' }} · approved by team leader</span>
+                        </span>
+                        <span class="pill" style="background:#F1F5F9;color:#334155">{{ $r->type }}</span>
+                        <form method="POST" action="{{ route('leave.update', $r) }}" style="display:inline">
+                            @csrf
+                            <input type="hidden" name="status" value="rejected">
+                            <button type="submit" class="btn" style="height:34px;padding:0 12px;font-size:13px">Reject</button>
+                        </form>
+                        <form method="POST" action="{{ route('leave.update', $r) }}" style="display:inline">
+                            @csrf
+                            <input type="hidden" name="status" value="approved">
+                            <button type="submit" class="btn btn-p" style="height:34px;padding:0 12px;font-size:13px">Approve</button>
+                        </form>
+                    </div>
+                @empty
+                    <div style="padding:24px 20px;color:#5B6475;font-size:14px">All pending leave requests have been reviewed.</div>
+                @endforelse
+            </section>
+        @else
+            <section class="card" style="grid-column:span 2;padding:20px;display:flex;flex-direction:column;gap:12px">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                    <h2 class="h" style="font-size:17px;font-weight:600">My Tasks Today</h2>
+                    <a href="{{ route('tasks.index') }}" style="font-size:13px;font-weight:600">View all tasks</a>
+                </div>
+                <div style="padding:12px;border:1px solid #EEF0F4;border-radius:10px;display:flex;justify-content:space-between;align-items:center">
+                    <span><strong>Promo code validation</strong> · Project Atlas</span>
+                    <span class="pill" style="background:#EEF0FF;color:#4338CA">In progress</span>
+                </div>
+                <div style="padding:12px;border:1px solid #EEF0F4;border-radius:10px;display:flex;justify-content:space-between;align-items:center">
+                    <span><strong>Checkout API review</strong> · Project Atlas</span>
+                    <span class="pill" style="background:#FFFBEB;color:#B45309">Due today</span>
+                </div>
+            </section>
+        @endif
 
         <section class="card" style="padding:20px;display:flex;flex-direction:column;gap:14px">
             <h2 class="h" style="font-size:17px;font-weight:600">Today’s attendance</h2>

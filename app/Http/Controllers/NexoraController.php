@@ -106,6 +106,7 @@ class NexoraController extends Controller
         ];
 
         return view('dashboard.hr', compact(
+            'role',
             'roleMeta',
             'stats',
             'leave',
