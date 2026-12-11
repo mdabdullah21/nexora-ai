@@ -55,7 +55,7 @@
 </head>
 <body>
     <div style="display:flex;flex-wrap:wrap;min-height:100vh;background:#F6F7F9">
-        <aside style="flex:1 1 248px;max-width:248px;background:#FFFFFF;border-right:1px solid #E6E8EE">
+        <aside style="flex:1 1 248px;max-width:248px;background:#FFFFFF;border-right:1px solid #E6E8EE;position:sticky;top:0;height:100vh;overflow-y:auto">
             @include('partials.sidebar', ['active' => $active ?? 'dashboard'])
         </aside>
         <div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
