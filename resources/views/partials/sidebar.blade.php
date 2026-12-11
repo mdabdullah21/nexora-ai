@@ -27,6 +27,8 @@ $nav = [
     ['group' => 'Company', 'items' => [
         ['key' => 'announcements', 'label' => 'Announcements', 'url' => route('announcements.index')],
         ['key' => 'notifications', 'label' => 'Notifications', 'url' => route('notifications.index'), 'badge' => '5'],
+        ['key' => 'users', 'label' => 'Users & Roles', 'url' => route('users.index')],
+        ['key' => 'profile', 'label' => 'Profile', 'url' => route('profile')],
     ]],
 ];
 @endphp
@@ -62,11 +64,11 @@ $nav = [
         @endforeach
     </div>
 
-    <div style="border:1px solid #E6E8EE;border-radius:12px;padding:10px;display:flex;align-items:center;gap:10px;background:#FAFBFC">
-        <span style="width:32px;height:32px;border-radius:999px;background:#EEF0FF;color:#4338CA;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">NA</span>
+    <a href="{{ auth()->check() ? route('profile') : route('login') }}" style="border:1px solid #E6E8EE;border-radius:12px;padding:10px;display:flex;align-items:center;gap:10px;background:#FAFBFC;color:#0F172A">
+        <span style="width:32px;height:32px;border-radius:999px;background:#EEF0FF;color:#4338CA;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">{{ auth()->check() ? strtoupper(substr(auth()->user()->name, 0, 2)) : 'NA' }}</span>
         <div style="display:flex;flex-direction:column;line-height:1.25">
-            <span style="font-size:13px;font-weight:600;color:#0F172A">Nasim Ahmed</span>
-            <span class="muted" style="font-size:11px">Team Leader · Team B</span>
+            <span style="font-size:13px;font-weight:600;color:#0F172A">{{ auth()->check() ? auth()->user()->name : 'Sign in' }}</span>
+            <span class="muted" style="font-size:11px">{{ auth()->check() ? strtoupper(str_replace('_', ' ', auth()->user()->role)) : 'Guest · Click to login' }}</span>
         </div>
-    </div>
+    </a>
 </div>

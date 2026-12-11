@@ -7,12 +7,41 @@ use App\Models\AttendanceRecord;
 use App\Models\CrmDeal;
 use App\Models\Employee;
 use App\Models\LeaveRequest;
+use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        User::create([
+            'name' => 'Md. Abdullah',
+            'email' => 'abdullah21bd@gmail.com',
+            'role' => 'super_admin',
+            'password' => Hash::make('Abdullah#321'),
+        ]);
+
+        User::create([
+            'name' => 'Farhana Akter',
+            'email' => 'farhana@nexora.local',
+            'role' => 'hr',
+            'password' => Hash::make('password'),
+        ]);
+
+        User::create([
+            'name' => 'Nasim Ahmed',
+            'email' => 'nasim@nexora.local',
+            'role' => 'lead',
+            'password' => Hash::make('password'),
+        ]);
+
+        User::create([
+            'name' => 'Tanvir Islam',
+            'email' => 'tanvir@nexora.local',
+            'role' => 'ops',
+            'password' => Hash::make('password'),
+        ]);
         $employees = [
             ['code' => 'E-101', 'name' => 'Tahmid Chowdhury', 'initials' => 'TC', 'department' => 'Product', 'team' => 'Team A', 'role' => 'Senior Engineer', 'email' => 'tahmid@nexora.local', 'status' => 'active', 'joined_at' => '2022-03-15'],
             ['code' => 'E-102', 'name' => 'Ruma Begum', 'initials' => 'RB', 'department' => 'Delivery', 'team' => 'Team B', 'role' => 'QA Engineer', 'email' => 'ruma@nexora.local', 'status' => 'active', 'joined_at' => '2023-01-10'],

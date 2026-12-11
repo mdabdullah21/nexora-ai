@@ -3,6 +3,14 @@
 @section('title', 'HR Dashboard — NEXORA AI')
 
 @section('content')
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid #E6E8EE;border-radius:12px;padding:8px 12px">
+        <span class="lbl" style="margin-right:4px">Role View:</span>
+        @php $rView = request('role', 'hr'); @endphp
+        @foreach(['hr' => 'HR Manager', 'lead' => 'Team Leader', 'ops' => 'Operations', 'employee' => 'Employee'] as $rk => $rl)
+            <a href="{{ route('dashboard', ['role' => $rk]) }}" style="padding:5px 12px;border-radius:8px;font-size:13px;font-weight:600;background:{{ $rView === $rk ? '#4F46E5' : '#F6F7F9' }};color:{{ $rView === $rk ? '#fff' : '#3B4252' }}">{{ $rl }}</a>
+        @endforeach
+    </div>
+
     <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap">
         <div>
             <div class="muted" style="font-size:14px">HR Manager · {{ now()->format('l, j F') }}</div>
