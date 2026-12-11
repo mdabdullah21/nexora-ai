@@ -22,6 +22,13 @@
         table{border-collapse:collapse;width:100%}
         th{text-align:left;font-size:12px;color:#5B6475;font-weight:600;padding:10px 14px;border-bottom:1px solid #E6E8EE;background:#FAFBFC;white-space:nowrap}
         td{padding:11px 14px;border-bottom:1px solid #F0F1F5;font-size:13px}
+        @keyframes fadeSlideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes barGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+        .card{transition:transform .22s cubic-bezier(.16,1,.3,1),box-shadow .22s cubic-bezier(.16,1,.3,1);animation:fadeSlideUp .45s cubic-bezier(.16,1,.3,1) both}
+        .card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,23,42,.06)}
+        .btn{transition:transform .16s ease,background .16s ease,box-shadow .16s ease}
+        .btn:active{transform:scale(.97)}
+        .anim-bar{transform-origin:left;animation:barGrow .8s cubic-bezier(.16,1,.3,1) both}
     </style>
     @stack('styles')
 </head>
@@ -38,5 +45,10 @@
         </div>
     </div>
     @stack('scripts')
+    <script>
+        document.querySelectorAll('.card').forEach((el, i) => {
+            el.style.animationDelay = Math.min(i * 55, 350) + 'ms';
+        });
+    </script>
 </body>
 </html>
