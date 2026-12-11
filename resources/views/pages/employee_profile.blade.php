@@ -9,11 +9,22 @@
         $pct = $total > 0 ? round(($done / $total) * 100) : 0;
     @endphp
 
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
-        <div>
-            <div class="muted" style="font-size:13px"><a href="{{ route('employees.index') }}">Employees</a> / {{ $employee->code }}</div>
-            <h1 class="h" style="font-size:28px;font-weight:700;margin-top:4px">{{ $employee->name }}</h1>
-            <div class="muted" style="font-size:14px;margin-top:2px">{{ $employee->role }} · {{ $employee->department }} ({{ $employee->team }}) · {{ $employee->email }}</div>
+    <div class="card" style="padding:20px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:16px">
+            @if(!empty($docs['photo']) && is_string($docs['photo']))
+                <img src="{{ route('employees.documents.view', [$employee, 'photo']) }}" alt="{{ $employee->name }}" style="width:68px;height:68px;border-radius:16px;object-fit:cover;border:2px solid #E6E8EE">
+            @else
+                <span style="width:68px;height:68px;border-radius:16px;background:#EEF0FF;color:#4338CA;font-size:22px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">{{ $employee->initials }}</span>
+            @endif
+            <div>
+                <div class="muted" style="font-size:12px">ID: <strong>{{ $employee->code }}</strong> · Joined {{ $employee->joined_at ?? 'N/A' }}</div>
+                <h1 class="h" style="font-size:26px;font-weight:700;margin-top:2px">{{ $employee->name }}</h1>
+                <div class="muted" style="font-size:13px;margin-top:2px">{{ $employee->role }} · {{ $employee->department }} ({{ $employee->team }})</div>
+                <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:13px">
+                    <span>📧 {{ $employee->email }}</span>
+                    <span>📞 {{ $employee->phone ?? '+880 1711-000000' }}</span>
+                </div>
+            </div>
         </div>
         <a href="{{ route('employees.index') }}" class="btn">← Back to Employees</a>
     </div>

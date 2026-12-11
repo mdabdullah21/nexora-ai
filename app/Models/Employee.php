@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Employee extends Model
 {
-    protected $fillable = ['code', 'name', 'initials', 'department', 'team', 'role', 'email', 'status', 'joined_at', 'documents'];
+    protected $fillable = ['code', 'name', 'initials', 'department', 'team', 'role', 'email', 'phone', 'status', 'joined_at', 'documents'];
 
     protected $casts = [
         'documents' => 'array',

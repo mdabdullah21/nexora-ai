@@ -64,6 +64,7 @@ class DatabaseSeeder extends Seeder
 
         $empModels = [];
         foreach ($employees as $idx => $emp) {
+            $emp['phone'] = '+880 1711-' . str_pad((string) (100101 + $idx), 6, '0', STR_PAD_LEFT);
             $emp['documents'] = $docSets[$idx % count($docSets)];
             $empModels[$emp['code']] = Employee::create($emp);
         }
