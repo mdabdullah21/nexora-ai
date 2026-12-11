@@ -97,10 +97,11 @@
                     <input id="ai-input" type="text" placeholder="Ask about your teams, projects, attendance or KPIs... (বাংলাতেও লিখতে পারেন)" style="width:100%;border:0;outline:none;background:transparent;font-size:14px;color:inherit">
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
                         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                            <button type="button" title="Attach file" style="width:32px;height:32px;border-radius:8px;border:1px solid #E6E8EE;background:transparent;cursor:pointer">📎</button>
-                            <button type="button" title="Voice input" style="width:32px;height:32px;border-radius:8px;border:1px solid #E6E8EE;background:transparent;cursor:pointer">🎤</button>
-                            <span class="pill" style="background:#F1F5F9;color:#334155;font-size:11.5px">Auto language</span>
-                            <span class="pill" style="background:#ECFDF5;color:#047857;font-size:11.5px">Names masked</span>
+                            <input id="ai-file" type="file" style="display:none" onchange="if(this.files[0]){const i=document.getElementById('ai-input');i.value=(i.value?i.value+' ':'')+'[File: '+this.files[0].name+']';i.focus();}">
+                            <button type="button" title="Attach file" onclick="document.getElementById('ai-file').click()" style="width:32px;height:32px;border-radius:8px;border:1px solid #E6E8EE;background:transparent;cursor:pointer">📎</button>
+                            <button type="button" id="mic-btn" title="Voice input" onclick="toggleVoice()" style="width:32px;height:32px;border-radius:8px;border:1px solid #E6E8EE;background:transparent;cursor:pointer">🎤</button>
+                            <button type="button" onclick="const l=['Auto language','বাংলা','English'];this.textContent=l[(l.indexOf(this.textContent)+1)%3]" class="pill" style="border:0;cursor:pointer;background:#F1F5F9;color:#334155;font-size:11.5px">Auto language</button>
+                            <button type="button" onclick="const m=this.textContent==='Names masked';this.textContent=m?'Names visible':'Names masked';this.style.background=m?'#FFFBEB':'#ECFDF5';this.style.color=m?'#B45309':'#047857'" class="pill" style="border:0;cursor:pointer;background:#ECFDF5;color:#047857;font-size:11.5px">Names masked</button>
                         </div>
                         <button type="submit" class="btn btn-p" style="height:36px;padding:0 16px;font-size:13px">Send ➤</button>
                     </div>
@@ -169,6 +170,20 @@
         const tc = document.getElementById('tools-count');
         tc.textContent = Number(tc.textContent) + 1;
         aiMsg.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+
+    function toggleVoice() {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const btn = document.getElementById('mic-btn');
+        if (!SR) { alert('Voice input is supported in Chrome/Edge.'); return; }
+        const rec = new SR();
+        rec.lang = 'bn-BD';
+        btn.style.background = '#FEE2E2';
+        rec.onresult = (e) => {
+            document.getElementById('ai-input').value = e.results[0][0].transcript;
+        };
+        rec.onend = () => { btn.style.background = 'transparent'; };
+        rec.start();
     }
 </script>
 @endpush
