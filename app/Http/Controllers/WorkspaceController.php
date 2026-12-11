@@ -107,8 +107,10 @@ class WorkspaceController extends Controller
         $isReport = str_contains($lower, 'report') || str_contains($lower, 'pdf') || str_contains($lower, 'doc') || str_contains($lower, 'রিপোর্ট') || str_contains($lower, 'সারাংশ');
 
         $reportHtml = null;
+        $matchedEmployee = Employee::all()->first(fn ($e) => str_contains($lower, mb_strtolower(explode(' ', $e->name)[0])));
+
         if ($isReport) {
-            $reply = "আপনার অনুরোধ অনুযায়ী লাইভ ডাটাবেস থেকে **NEXORA AI Executive Report** তৈরি করা হয়েছে। নিচে সারসংক্ষেপ দেওয়া হলো এবং আপনি এটি প্রিন্ট বা সেভ করতে পারবেন।";
+            $reply = "আপনার অনুরোধ অনুযায়ী লাইভ ডাটাবেস থেকে NEXORA AI Executive Report তৈরি করা হয়েছে। নিচে সারসংক্ষেপ দেওয়া হলো এবং আপনি এটি PDF হিসেবে সেভ করতে পারবেন।";
             $reportHtml = "<div style='margin-top:10px;padding:12px;border:1px solid #E6E8EE;border-radius:10px;background:#FAFBFC;font-size:13px'>"
                 . "<strong>📊 NEXORA AI — Live Executive Report</strong><br>"
                 . "• Total Employees: <strong>{$empCount}</strong> (Late today: {$lateCount})<br>"
@@ -116,8 +118,24 @@ class WorkspaceController extends Controller
                 . "• Open CRM Pipeline: <strong>৳ {$pipeline} L</strong> (Won: ৳ {$won} L)<br>"
                 . "• Pending AI Approvals: <strong>{$pendingAi}</strong>"
                 . "</div>";
+        } elseif ($matchedEmployee) {
+            $att = AttendanceRecord::where('employee_id', $matchedEmployee->id)->latest('date')->first();
+            $inTime = $att?->check_in ?? 'Not checked in';
+            $st = $att ? ucfirst(str_replace('_', ' ', $att->status)) : 'No record';
+            $reply = "{$matchedEmployee->name} ({$matchedEmployee->department}) — আজকের স্ট্যাটাস: {$st}, Check-in: {$inTime}।";
+        } elseif (str_contains($lower, 'late') || str_contains($lower, 'missing') || str_contains($lower, 'office') || str_contains($lower, 'attendance') || str_contains($lower, 'intime')) {
+            $records = AttendanceRecord::with('employee')->get();
+            $present = $records->where('status', 'present')->count();
+            $lateNames = $records->where('status', 'late')->map(fn ($r) => $r->employee->name . ' (' . $r->check_in . ')')->implode(', ');
+            $leaveNames = $records->where('status', 'on_leave')->map(fn ($r) => $r->employee->name)->implode(', ');
+            $reply = "আজকের উপস্থিতি: {$present} জন Present, {$lateCount} জন Late" . ($lateNames ? " ({$lateNames})" : '') . ", এবং ছুটিতে আছেন: " . ($leaveNames ?: 'কেউ না') . "।";
+        } elseif (str_contains($lower, 'leave') || str_contains($lower, 'ছুটি')) {
+            $pendingNames = LeaveRequest::with('employee')->where('status', 'pending')->get()->map(fn ($l) => $l->employee->name . ' (' . $l->date_range . ')')->implode(', ');
+            $reply = "বর্তমানে {$pendingLeave}টি পেন্ডিং লিভ রিকোয়েস্ট আছে: " . ($pendingNames ?: 'কোনো পেন্ডিং রিকোয়েস্ট নেই') . "।";
+        } elseif (str_contains($lower, 'crm') || str_contains($lower, 'deal') || str_contains($lower, 'pipeline') || str_contains($lower, 'sales')) {
+            $reply = "বর্তমান CRM পাইপলাইন: ওপেন ডিল ৳ {$pipeline} L এবং Won ডিল ৳ {$won} L।";
         } else {
-            $reply = "লাইভ ডাটাবেস অনুযায়ী বর্তমানে **{$empCount} জন এমপ্লয়ি**, **{$pendingLeave}টি পেন্ডিং লিভ**, **৳ {$pipeline} L** ওপেন CRM পাইপলাইন এবং **{$pendingAi}টি AI অ্যাপ্রুভাল** পেন্ডিং আছে। রিপোর্ট বা ডকুমেন্টেশন চাইলে লিখুন: *\"Generate performance report\"*।";
+            $reply = "লাইভ ডাটাবেস অনুযায়ী বর্তমানে {$empCount} জন এমপ্লয়ি, {$pendingLeave}টি পেন্ডিং লিভ, ৳ {$pipeline} L ওপেন CRM পাইপলাইন এবং {$pendingAi}টি AI অ্যাপ্রুভাল পেন্ডিং আছে।";
         }
 
         $aiMsg = AiMessage::create([
