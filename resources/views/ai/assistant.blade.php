@@ -1,18 +1,117 @@
-@extends('layouts.app', ['active' => 'assistant', 'initials' => 'NA'])
+@extends('layouts.app', ['active' => 'assistant', 'initials' => 'MA'])
+
 @section('title', 'AI Assistant — NEXORA AI')
+
 @section('content')
-    <div>
-        <div class="muted" style="font-size:13px">NEXORA AI / Assistant</div>
-        <h1 class="h" style="font-size:28px;font-weight:700;margin-top:4px">NEXORA AI Assistant <span class="pill" style="background:#ECFDF5;color:#047857;font-size:12px">বাংলা · English</span></h1>
-    </div>
-    <div class="card" style="padding:22px;display:flex;flex-direction:column;gap:14px;font-family:'Noto Sans Bengali',Inter,sans-serif">
-        <div style="align-self:flex-end;max-width:75%;padding:12px 16px;border-radius:16px 16px 4px 16px;background:#4F46E5;color:#fff;font-size:14px">আমার এই সপ্তাহের কাজের অবস্থা কেমন?</div>
-        <div style="max-width:85%;background:#F8F9FB;border:1px solid #E6E8EE;border-radius:16px 16px 16px 4px;padding:16px;display:flex;flex-direction:column;gap:10px">
-            <span style="font-size:15px;line-height:1.6">ভালো যাচ্ছে! এই সপ্তাহে ৭টির মধ্যে ৫টি টাস্ক শেষ, সবগুলো সময়মতো। বাকি ২টির ডেডলাইন আজ।</span>
-            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,180px));gap:10px">
-                <div style="background:#fff;border:1px solid #E6E8EE;border-radius:10px;padding:10px"><div class="muted" style="font-size:12px">শেষ হয়েছে</div><div class="h" style="font-size:20px;font-weight:700">৫ / ৭</div></div>
-                <div style="background:#fff;border:1px solid #E6E8EE;border-radius:10px;padding:10px"><div class="muted" style="font-size:12px">KPI</div><div class="h" style="font-size:20px;font-weight:700;color:#047857">৮৬%</div></div>
+    <div style="display:grid;grid-template-columns:220px minmax(0,1fr) 250px;gap:18px;align-items:start">
+        {{-- Left: Chat History --}}
+        <aside class="card" style="padding:14px;display:flex;flex-direction:column;gap:12px;position:static;height:auto">
+            <button type="button" onclick="resetChat()" class="btn btn-p" style="width:100%;justify-content:center;height:38px">+ New chat</button>
+            <div class="lbl" style="font-size:11px;margin-top:4px">Today</div>
+            <div style="display:flex;flex-direction:column;gap:4px;font-size:13px">
+                <div style="padding:8px 10px;border-radius:8px;background:#EEF0FF;color:#4338CA;font-weight:600">কোন টিম পিছিয়ে আছে?</div>
+                <div style="padding:8px 10px;border-radius:8px" class="muted">Atlas delay forecast</div>
             </div>
-        </div>
+            <div class="lbl" style="font-size:11px;margin-top:4px">This Week</div>
+            <div style="display:flex;flex-direction:column;gap:4px;font-size:13px" class="muted">
+                <div style="padding:6px 10px">October KPI report</div>
+                <div style="padding:6px 10px">Leave policy questions</div>
+                <div style="padding:6px 10px">Hiring plan for Q1</div>
+            </div>
+        </aside>
+
+        {{-- Center: Interactive Chat --}}
+        <section style="display:flex;flex-direction:column;gap:14px;font-family:'Noto Sans Bengali',Inter,sans-serif">
+            <div id="chat-box" style="display:flex;flex-direction:column;gap:14px">
+                <div style="align-self:flex-end;max-width:78%;padding:11px 15px;border-radius:14px 14px 4px 14px;background:#4F46E5;color:#fff;font-size:14px">
+                    এই মাসে কোন টিম পিছিয়ে আছে, আর কেন?
+                </div>
+
+                <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+                    <div style="font-size:14px;line-height:1.65">
+                        <strong>টিম B (ডেলিভারি)</strong> এই মাসে সবচেয়ে পিছিয়ে — KPI <strong>৬৪%</strong>, লক্ষ্য ৮০%। মূল কারণ সময়মতো কাজ শেষ না হওয়া: খোলা ২৩টি টাস্কের ৯টি overdue, যার ৬টি Atlas প্রজেক্টের।
+                    </div>
+                    <div style="border:1px solid #E6E8EE;border-radius:10px;overflow:hidden">
+                        <table>
+                            <thead><tr><th>Team</th><th>KPI</th><th>On-time</th><th>Overdue</th></tr></thead>
+                            <tbody>
+                                <tr><td style="font-weight:600">Team B · Delivery</td><td style="color:#DC2626;font-weight:700">64%</td><td>58%</td><td>9</td></tr>
+                                <tr><td style="font-weight:600">Team D · Sales</td><td style="color:#B45309;font-weight:700">79%</td><td>78%</td><td>3</td></tr>
+                                <tr><td style="font-weight:600">Company average</td><td style="color:#047857;font-weight:700">81%</td><td>81%</td><td>—</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="padding:12px;border-radius:10px;background:#F5F5FF;border:1px solid #DCDDFB;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                        <div style="font-size:13px"><strong>Suggested action:</strong> ৬টি overdue টাস্ক Tahmid ও Lamia-কে দেওয়া যায়।</div>
+                        <a href="{{ route('ai.approvals') }}" class="btn btn-p" style="height:34px;padding:0 14px;font-size:13px">Review plan</a>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Quick Prompt Chips --}}
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+                @foreach(['Generate November performance report', 'Which projects are at risk?', 'আজকের মিটিং নোট সারাংশ করো', 'Who is close to burnout?'] as $chip)
+                    <button type="button" onclick="sendPrompt(@json($chip))" class="btn" style="height:32px;padding:0 12px;font-size:12px;border-radius:999px">{{ $chip }}</button>
+                @endforeach
+            </div>
+
+            {{-- Input Bar --}}
+            <form onsubmit="event.preventDefault(); const i=document.getElementById('ai-input'); if(i.value.trim()){ sendPrompt(i.value.trim()); i.value=''; }" class="card" style="padding:12px;display:flex;gap:10px;align-items:center">
+                <input id="ai-input" type="text" placeholder="Ask about your teams, projects, attendance or KPIs... (বাংলাতেও লিখতে পারেন)" style="flex:1;height:40px;padding:0 12px;border:1px solid #E6E8EE;border-radius:10px;font-size:13.5px">
+                <button type="submit" class="btn btn-p" style="height:40px;padding:0 18px">Send</button>
+            </form>
+        </section>
+
+        {{-- Right: Data Access & Tools --}}
+        <aside style="display:flex;flex-direction:column;gap:14px;position:static;height:auto">
+            <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:8px;font-size:13px">
+                <div class="lbl">Data Access</div>
+                <div style="color:#047857">✓ KPI &amp; performance</div>
+                <div style="color:#047857">✓ Tasks &amp; projects</div>
+                <div style="color:#047857">✓ Attendance &amp; leave</div>
+                <div class="muted">− Salary data (blocked)</div>
+                <div class="muted">− Personal contacts (masked)</div>
+            </div>
+
+            <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:8px;font-size:13px">
+                <div class="lbl">This Conversation</div>
+                <div style="display:flex;justify-content:space-between"><span class="muted">Model</span><strong>NEXORA-v2</strong></div>
+                <div style="display:flex;justify-content:space-between"><span class="muted">Tools used</span><strong id="tools-count">3</strong></div>
+                <div style="display:flex;justify-content:space-between"><span class="muted">Tokens</span><strong id="tokens-count">4,812</strong></div>
+                <div style="height:6px;border-radius:99px;background:#EEF0F4;margin-top:4px"><div class="anim-bar" style="width:38%;height:6px;border-radius:99px;background:#4F46E5"></div></div>
+            </div>
+
+            <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:6px;font-size:12px">
+                <div class="lbl">Tools Called</div>
+                <code style="padding:4px 8px;border-radius:6px;background:#F8F9FB">getTeamKpis(period=Nov)</code>
+                <code style="padding:4px 8px;border-radius:6px;background:#F8F9FB">getOverdueTasks(team=B)</code>
+                <code style="padding:4px 8px;border-radius:6px;background:#F8F9FB">getReportData(attendance)</code>
+            </div>
+        </aside>
     </div>
 @endsection
+
+@push('scripts')
+<script>
+    function sendPrompt(text) {
+        const box = document.getElementById('chat-box');
+        const userMsg = document.createElement('div');
+        userMsg.style.cssText = 'align-self:flex-end;max-width:78%;padding:11px 15px;border-radius:14px 14px 4px 14px;background:#4F46E5;color:#fff;font-size:14px';
+        userMsg.textContent = text;
+        box.appendChild(userMsg);
+
+        const aiMsg = document.createElement('div');
+        aiMsg.className = 'card';
+        aiMsg.style.cssText = 'padding:16px;font-size:14px;line-height:1.6';
+        aiMsg.innerHTML = '<strong>NEXORA AI:</strong> Analyzing live workspace data for <em>"' + text.replace(/</g, '&lt;') + '"</em>… Team B currently has 9 overdue tasks, 10 employees are tracked, and 3 AI proposals are awaiting approval.';
+        box.appendChild(aiMsg);
+
+        const tc = document.getElementById('tools-count');
+        tc.textContent = Number(tc.textContent) + 1;
+        aiMsg.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+    function resetChat() {
+        document.getElementById('chat-box').innerHTML = '';
+    }
+</script>
+@endpush
