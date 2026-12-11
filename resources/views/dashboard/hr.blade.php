@@ -13,8 +13,8 @@
 
     <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap">
         <div>
-            <div class="muted" style="font-size:14px">HR Manager · {{ now()->format('l, j F') }}</div>
-            <h1 class="h" style="font-size:30px;font-weight:700;margin-top:4px">Good morning, Farhana</h1>
+            <div class="muted" style="font-size:14px">{{ $roleMeta['subtitle'] }}</div>
+            <h1 class="h" style="font-size:30px;font-weight:700;margin-top:4px">{{ $roleMeta['greeting'] }}</h1>
         </div>
         <div style="display:flex;gap:10px">
             <a href="{{ route('leave.index') }}" class="btn">Review leave</a>
@@ -113,9 +113,9 @@
         <section class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px;background:#F5F5FF;border-color:#DCDDFB">
             <div style="display:flex;align-items:center;gap:8px">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path></svg>
-                <h2 class="h" style="font-size:17px;font-weight:600">HR briefing</h2>
+                <h2 class="h" style="font-size:17px;font-weight:600">{{ $roleMeta['briefing_title'] }}</h2>
             </div>
-            <div style="font-size:14px;line-height:1.6">Delivery’s late check-ins have risen for 3 months, mostly on Mondays. {{ $stats[4]['v'] }} probation reviews are due this week and Nasim Ahmed hasn’t taken leave since August.</div>
+            <div style="font-size:14px;line-height:1.6">{{ $roleMeta['briefing_text'] }}</div>
             <a href="{{ route('ai.approvals') }}" class="btn btn-p" style="color:#fff;justify-content:center">Review AI proposals</a>
             <span class="muted" style="font-size:11px">Data: attendance, leave, employee records · decision support only</span>
         </section>

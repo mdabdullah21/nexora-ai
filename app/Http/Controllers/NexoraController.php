@@ -11,8 +11,9 @@ use Illuminate\Http\Request;
 
 class NexoraController extends Controller
 {
-    public function dashboard()
+    public function dashboard(Request $request)
     {
+        $role = $request->query('role', 'hr');
         $headcount = Employee::count();
         $presentCount = AttendanceRecord::whereIn('status', ['present', 'late'])->count();
         $lateCount = AttendanceRecord::where('status', 'late')->count();
@@ -22,13 +23,62 @@ class NexoraController extends Controller
         $probationCount = Employee::where('status', 'probation')->count();
         $presentPct = $headcount > 0 ? round(($presentCount / $headcount) * 100) : 0;
 
-        $stats = [
-            ['l' => 'Headcount', 'v' => (string) $headcount, 'n' => '+2 this month', 'c' => '#0F172A'],
-            ['l' => 'Present today', 'v' => $presentPct . '%', 'n' => $presentCount . ' people', 'c' => '#047857'],
-            ['l' => 'On leave today', 'v' => (string) $onLeaveCount, 'n' => 'Approved leave', 'c' => '#4338CA'],
-            ['l' => 'Pending leave', 'v' => (string) $pendingLeaveCount, 'n' => 'Waiting for HR', 'c' => '#B45309'],
-            ['l' => 'Probation ending', 'v' => (string) $probationCount, 'n' => 'Reviews due this week', 'c' => '#0F172A'],
-        ];
+        $roleMeta = match ($role) {
+            'lead' => [
+                'subtitle' => 'Team Leader · Team B (Delivery)',
+                'greeting' => 'Team B today — Nasim',
+                'briefing_title' => 'Team B AI Alert',
+                'briefing_text' => 'Team KPI is 16 points under target (64%). On-time delivery is 58%. NEXORA AI prepared a plan to rebalance 6 overdue Atlas tasks.',
+                'stats' => [
+                    ['l' => 'Present today', 'v' => '33 / 38', 'n' => '2 late · 2 on leave', 'c' => '#0F172A'],
+                    ['l' => 'Open tasks', 'v' => '23', 'n' => '9 overdue', 'c' => '#B91C1C'],
+                    ['l' => 'Done this week', 'v' => '18', 'n' => 'Target 25', 'c' => '#047857'],
+                    ['l' => 'On-time delivery', 'v' => '58%', 'n' => 'Company avg 81%', 'c' => '#B45309'],
+                    ['l' => 'Team KPI', 'v' => '64%', 'n' => '16 pts under target', 'c' => '#4338CA'],
+                ],
+            ],
+            'ops' => [
+                'subtitle' => 'Operations & Business · Meghna Digital Ltd.',
+                'greeting' => 'Operations overview — Tanvir',
+                'briefing_title' => 'Operations Briefing',
+                'briefing_text' => 'Open CRM pipeline stands at ৳ 48.6 L across 14 deals. Aarong Wholesale follow-up is overdue and FinEdge BD pricing call is due.',
+                'stats' => [
+                    ['l' => 'Open pipeline', 'v' => '৳ ' . number_format(CrmDeal::whereNotIn('stage', ['Won', 'Lost'])->sum('amount_lakh'), 1) . ' L', 'n' => CrmDeal::whereNotIn('stage', ['Won', 'Lost'])->count() . ' active deals', 'c' => '#4338CA'],
+                    ['l' => 'Won this quarter', 'v' => '৳ ' . number_format(CrmDeal::where('stage', 'Won')->sum('amount_lakh'), 1) . ' L', 'n' => CrmDeal::where('stage', 'Won')->count() . ' deals closed', 'c' => '#047857'],
+                    ['l' => 'Active projects', 'v' => '5', 'n' => '1 at risk (Atlas)', 'c' => '#B45309'],
+                    ['l' => 'AI Approvals', 'v' => (string) AiApproval::where('status', 'pending')->count(), 'n' => 'Waiting for review', 'c' => '#0F172A'],
+                    ['l' => 'Win rate', 'v' => '38%', 'n' => 'Last 90 days', 'c' => '#047857'],
+                ],
+            ],
+            'employee' => [
+                'subtitle' => 'Employee Workspace · Product (Team A)',
+                'greeting' => 'Good morning, Tahmid',
+                'briefing_title' => 'My Weekly Summary',
+                'briefing_text' => 'You completed 5 of 7 tasks on time this week (86% KPI). Two Atlas tasks are due today. Nusrat is on leave until 12 Dec.',
+                'stats' => [
+                    ['l' => 'Tasks done', 'v' => '5 / 7', 'n' => '2 due today', 'c' => '#4338CA'],
+                    ['l' => 'My KPI', 'v' => '86%', 'n' => '+4% vs last month', 'c' => '#047857'],
+                    ['l' => 'Check-in today', 'v' => '09:02 AM', 'n' => 'On time', 'c' => '#047857'],
+                    ['l' => 'Leave balance', 'v' => '18 days', 'n' => '6 Casual · 12 Sick', 'c' => '#0F172A'],
+                    ['l' => 'Meetings today', 'v' => '2', 'n' => 'Next at 2:00 PM', 'c' => '#B45309'],
+                ],
+            ],
+            default => [
+                'subtitle' => 'HR Manager · ' . now()->format('l, j F'),
+                'greeting' => 'Good morning, Farhana',
+                'briefing_title' => 'HR briefing',
+                'briefing_text' => "Delivery’s late check-ins have risen for 3 months, mostly on Mondays. {$probationCount} probation reviews are due this week and Nasim Ahmed hasn’t taken leave since August.",
+                'stats' => [
+                    ['l' => 'Headcount', 'v' => (string) $headcount, 'n' => '+2 this month', 'c' => '#0F172A'],
+                    ['l' => 'Present today', 'v' => $presentPct . '%', 'n' => $presentCount . ' people', 'c' => '#047857'],
+                    ['l' => 'On leave today', 'v' => (string) $onLeaveCount, 'n' => 'Approved leave', 'c' => '#4338CA'],
+                    ['l' => 'Pending leave', 'v' => (string) $pendingLeaveCount, 'n' => 'Waiting for HR', 'c' => '#B45309'],
+                    ['l' => 'Probation ending', 'v' => (string) $probationCount, 'n' => 'Reviews due this week', 'c' => '#0F172A'],
+                ],
+            ],
+        };
+
+        $stats = $roleMeta['stats'];
 
         $leave = LeaveRequest::with('employee')
             ->where('status', 'pending')
@@ -56,6 +106,7 @@ class NexoraController extends Controller
         ];
 
         return view('dashboard.hr', compact(
+            'roleMeta',
             'stats',
             'leave',
             'departments',
