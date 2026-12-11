@@ -104,7 +104,7 @@ class WorkspaceController extends Controller
         $lateCount = AttendanceRecord::where('status', 'late')->count();
 
         $lower = mb_strtolower($prompt);
-        $isReport = str_contains($lower, 'report') || str_contains($lower, 'doc') || str_contains($lower, 'রিপোর্ট') || str_contains($lower, 'সারাংশ');
+        $isReport = str_contains($lower, 'report') || str_contains($lower, 'pdf') || str_contains($lower, 'doc') || str_contains($lower, 'রিপোর্ট') || str_contains($lower, 'সারাংশ');
 
         $reportHtml = null;
         if ($isReport) {
