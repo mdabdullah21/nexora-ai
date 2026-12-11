@@ -73,10 +73,19 @@
                     @endforeach
                 </div>
 
-                <form onsubmit="event.preventDefault(); const i=document.getElementById('ai-input'); if(i.value.trim()){ sendPrompt(i.value.trim()); i.value=''; }" class="card" style="padding:12px;display:flex;gap:10px;align-items:center">
-                    <input id="ai-input" type="text" placeholder="Ask about your teams, projects, attendance or KPIs... (বাংলাতেও লিখতে পারেন)" style="flex:1;height:40px;padding:0 12px;border:1px solid #E6E8EE;border-radius:10px;font-size:13.5px">
-                    <button type="submit" class="btn btn-p" style="height:40px;padding:0 18px">Send</button>
+                <form onsubmit="event.preventDefault(); const i=document.getElementById('ai-input'); if(i.value.trim()){ sendPrompt(i.value.trim()); i.value=''; }" class="card" style="padding:14px 16px;border-color:#C7D2FE;display:flex;flex-direction:column;gap:12px">
+                    <input id="ai-input" type="text" placeholder="Ask about your teams, projects, attendance or KPIs... (বাংলাতেও লিখতে পারেন)" style="width:100%;border:0;outline:none;background:transparent;font-size:14px;color:inherit">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                            <button type="button" title="Attach file" style="width:32px;height:32px;border-radius:8px;border:1px solid #E6E8EE;background:transparent;cursor:pointer">📎</button>
+                            <button type="button" title="Voice input" style="width:32px;height:32px;border-radius:8px;border:1px solid #E6E8EE;background:transparent;cursor:pointer">🎤</button>
+                            <span class="pill" style="background:#F1F5F9;color:#334155;font-size:11.5px">Auto language</span>
+                            <span class="pill" style="background:#ECFDF5;color:#047857;font-size:11.5px">Names masked</span>
+                        </div>
+                        <button type="submit" class="btn btn-p" style="height:36px;padding:0 16px;font-size:13px">Send ➤</button>
+                    </div>
                 </form>
+                <div class="muted" style="text-align:center;font-size:11.5px">NEXORA AI reads data you have permission to see. It suggests; you decide. Every answer is logged.</div>
             </div>
         </section>
 
