@@ -137,4 +137,33 @@
             <span class="muted" style="font-size:11px">Data: attendance, leave, employee records · decision support only</span>
         </section>
     </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
+        <section class="card" style="grid-column:span 2;padding:0;overflow:hidden">
+            <div style="padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #EEF0F4">
+                <h2 class="h" style="font-size:17px;font-weight:600">Projects at a glance</h2>
+                <a href="{{ route('projects.index') }}" style="font-size:13px;font-weight:600">All projects</a>
+            </div>
+            <table>
+                <thead><tr><th>Project</th><th>Owner</th><th>Progress</th><th>Due</th><th>Status</th></tr></thead>
+                <tbody>
+                    <tr><td style="font-weight:600">Atlas Mobile App</td><td>Nasim Ahmed</td><td><div style="display:flex;align-items:center;gap:8px"><div style="width:70px;height:6px;border-radius:99px;background:#EEF0F4"><div class="anim-bar" style="width:48%;height:6px;border-radius:99px;background:#DC2626"></div></div><span class="muted" style="font-size:12px">48%</span></div></td><td class="muted">29 Dec</td><td><span class="pill" style="background:#FEF2F2;color:#B91C1C">At risk</span></td></tr>
+                    <tr><td style="font-weight:600">Kinship CRM rollout</td><td>Farhana Akter</td><td><div style="display:flex;align-items:center;gap:8px"><div style="width:70px;height:6px;border-radius:99px;background:#EEF0F4"><div class="anim-bar" style="width:58%;height:6px;border-radius:99px;background:#F59E0B"></div></div><span class="muted" style="font-size:12px">58%</span></div></td><td class="muted">15 Jan</td><td><span class="pill" style="background:#FFFBEB;color:#B45309">Watch</span></td></tr>
+                    <tr><td style="font-weight:600">Payroll migration</td><td>Rakib Hasan</td><td><div style="display:flex;align-items:center;gap:8px"><div style="width:70px;height:6px;border-radius:99px;background:#EEF0F4"><div class="anim-bar" style="width:81%;height:6px;border-radius:99px;background:#4F46E5"></div></div><span class="muted" style="font-size:12px">81%</span></div></td><td class="muted">20 Dec</td><td><span class="pill" style="background:#ECFDF5;color:#047857">On track</span></td></tr>
+                    <tr><td style="font-weight:600">bKash merchant portal</td><td>Munni Akter</td><td><div style="display:flex;align-items:center;gap:8px"><div style="width:70px;height:6px;border-radius:99px;background:#EEF0F4"><div class="anim-bar" style="width:72%;height:6px;border-radius:99px;background:#4F46E5"></div></div><span class="muted" style="font-size:12px">72%</span></div></td><td class="muted">10 Feb</td><td><span class="pill" style="background:#ECFDF5;color:#047857">On track</span></td></tr>
+                    <tr><td style="font-weight:600">Website redesign</td><td>Jannat Ara</td><td><div style="display:flex;align-items:center;gap:8px"><div style="width:70px;height:6px;border-radius:99px;background:#EEF0F4"><div class="anim-bar" style="width:100%;height:6px;border-radius:99px;background:#059669"></div></div><span class="muted" style="font-size:12px">100%</span></div></td><td class="muted">22 Nov</td><td><span class="pill" style="background:#EEF0FF;color:#4338CA">Completed</span></td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+            <h2 class="h" style="font-size:17px;font-weight:600">Recent activity</h2>
+            <div style="display:flex;flex-direction:column;gap:10px;font-size:13px">
+                <div style="padding-top:8px;border-top:1px solid #F0F1F5"><strong>NEXORA AI</strong> proposed reassigning 6 overdue tasks in Team B <div class="muted" style="font-size:11px">9:04 AM</div></div>
+                <div style="padding-top:8px;border-top:1px solid #F0F1F5"><strong>Nasim Ahmed</strong> moved “Checkout API” to Review <div class="muted" style="font-size:11px">8:51 AM</div></div>
+                <div style="padding-top:8px;border-top:1px solid #F0F1F5"><strong>Farhana Akter</strong> approved leave for Sabbir Rahman <div class="muted" style="font-size:11px">Yesterday</div></div>
+                <div style="padding-top:8px;border-top:1px solid #F0F1F5"><strong>Jannat Ara</strong> closed project “Website redesign” <div class="muted" style="font-size:11px">Yesterday</div></div>
+            </div>
+        </section>
+    </div>
 @endsection
