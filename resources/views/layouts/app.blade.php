@@ -34,7 +34,8 @@
         aside a:hover{transform:translateX(4px)}
         aside{transition:width .25s cubic-bezier(.16,1,.3,1),max-width .25s cubic-bezier(.16,1,.3,1),flex-basis .25s cubic-bezier(.16,1,.3,1)}
         html.sb-collapsed aside{flex:0 0 68px !important;max-width:68px !important;width:68px !important}
-        html.sb-collapsed aside .sb-text,html.sb-collapsed aside summary,html.sb-collapsed aside .pill{display:none !important}
+        html.sb-collapsed aside .sb-text,html.sb-collapsed aside details > div,html.sb-collapsed aside .pill{display:none !important}
+        html.sb-collapsed aside summary{justify-content:center !important;padding:10px 0 !important}
         html.sb-collapsed aside a{justify-content:center !important;padding:10px 0 !important}
         .anim-bar{transform-origin:left;animation:barGrow .85s cubic-bezier(.16,1,.3,1) both}
         body,aside,header,.card,.btn,a,input,select,th,td{transition:background-color .35s ease,color .35s ease,border-color .35s ease}

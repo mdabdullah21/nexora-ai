@@ -56,10 +56,23 @@ $nav = [
                 $hasActive = collect($section['items'])->contains(fn ($i) => $i['key'] === ($active ?? ''));
             @endphp
             <details {{ $hasActive ? 'open' : '' }} style="border-radius:10px">
-                <summary style="list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:8px;user-select:none"
+                <summary onclick="if(document.documentElement.classList.contains('sb-collapsed')){document.documentElement.classList.remove('sb-collapsed');localStorage.setItem('nexora_sb','0');}"
+                         style="list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:8px;user-select:none"
                          onmouseover="this.style.background='#F6F7F9'" onmouseout="this.style.background='transparent'">
-                    <span class="lbl" style="font-size:11px">{{ $section['group'] }}</span>
-                    <span class="muted" style="font-size:11px">▾</span>
+                    <span style="display:flex;align-items:center;gap:9px">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            @switch($section['group'])
+                                @case('Overview') <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/> @break
+                                @case('Workspace') <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/> @break
+                                @case('People') <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/> @break
+                                @case('Business') <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/> @break
+                                @case('NEXORA AI') <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/> @break
+                                @default <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/>
+                            @endswitch
+                        </svg>
+                        <span class="lbl sb-text" style="font-size:11px">{{ $section['group'] }}</span>
+                    </span>
+                    <span class="muted sb-text" style="font-size:11px">▾</span>
                 </summary>
                 <div style="display:flex;flex-direction:column;gap:2px;padding:2px 0 6px">
                     @foreach($section['items'] as $item)
