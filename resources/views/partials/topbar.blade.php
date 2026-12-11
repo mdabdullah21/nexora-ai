@@ -8,6 +8,8 @@
         <a href="{{ route('tasks.index') }}" class="btn" style="height:36px;padding:0 12px;font-size:13px">+ Create</a>
         <a href="{{ route('ai.assistant') }}" class="btn btn-p" style="height:36px;padding:0 14px;font-size:13px">✦ Ask NEXORA AI</a>
         <a href="{{ route('notifications.index') }}" aria-label="Notifications" style="width:36px;height:36px;border-radius:10px;border:1px solid #E6E8EE;display:inline-flex;align-items:center;justify-content:center;color:#3B4252">🔔</a>
+        <button type="button" aria-label="Toggle dark mode" onclick="const d=document.documentElement.classList.toggle('dark');localStorage.setItem('nexora_theme',d?'dark':'light');this.textContent=d?'☀️':'🌙'"
+                style="width:36px;height:36px;border-radius:10px;border:1px solid #E6E8EE;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:15px">🌙</button>
         <span style="width:36px;height:36px;border-radius:999px;background:#EEF0FF;color:#4338CA;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">
             {{ $initials ?? 'NA' }}
         </span>

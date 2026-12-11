@@ -90,7 +90,7 @@
                 <div style="display:flex;align-items:center;gap:10px;font-size:13px">
                     <span style="width:92px;font-weight:600">{{ $d['n'] }}</span>
                     <div style="flex:1;height:8px;border-radius:99px;background:#EEF0F4">
-                        <div style="height:8px;border-radius:99px;background:#4F46E5;width:{{ $d['w'] }}%"></div>
+                        <div class="anim-bar" style="height:8px;border-radius:99px;background:#4F46E5;width:{{ $d['w'] }}%"></div>
                     </div>
                     <span style="width:28px;text-align:right;font-weight:600">{{ $d['v'] }}</span>
                 </div>
