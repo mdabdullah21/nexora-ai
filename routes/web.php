@@ -28,6 +28,8 @@ Route::get('/leave', [NexoraController::class, 'leave'])->name('leave.index');
 Route::post('/leave/{leave}', [NexoraController::class, 'updateLeave'])->name('leave.update');
 Route::get('/employees', [NexoraController::class, 'employees'])->name('employees.index');
 Route::post('/employees', [NexoraController::class, 'storeEmployee'])->name('employees.store');
+Route::get('/employees/{employee}', [NexoraController::class, 'showEmployee'])->name('employees.show');
+Route::post('/employees/{employee}/documents', [NexoraController::class, 'updateEmployeeDocuments'])->name('employees.documents');
 
 Route::get('/crm', [NexoraController::class, 'crm'])->name('crm.index');
 Route::post('/crm', [NexoraController::class, 'storeDeal'])->name('crm.store');

@@ -55,8 +55,16 @@ class DatabaseSeeder extends Seeder
             ['code' => 'E-110', 'name' => 'Farhana Akter', 'initials' => 'FA', 'department' => 'HR & Admin', 'team' => 'People', 'role' => 'HR Manager', 'email' => 'farhana@nexora.local', 'status' => 'active', 'joined_at' => '2021-08-01'],
         ];
 
+        $docSets = [
+            ['nid' => true, 'photo' => true, 'cv' => true, 'appointment' => true, 'bank' => true, 'tin' => true, 'emergency' => true, 'certificates' => true],
+            ['nid' => true, 'photo' => true, 'cv' => true, 'appointment' => true, 'bank' => true, 'tin' => false, 'emergency' => true, 'certificates' => false],
+            ['nid' => true, 'photo' => true, 'cv' => true, 'appointment' => false, 'bank' => true, 'tin' => false, 'emergency' => false, 'certificates' => true],
+            ['nid' => true, 'photo' => false, 'cv' => true, 'appointment' => true, 'bank' => false, 'tin' => false, 'emergency' => true, 'certificates' => false],
+        ];
+
         $empModels = [];
-        foreach ($employees as $emp) {
+        foreach ($employees as $idx => $emp) {
+            $emp['documents'] = $docSets[$idx % count($docSets)];
             $empModels[$emp['code']] = Employee::create($emp);
         }
 

@@ -170,6 +170,28 @@ class NexoraController extends Controller
         return redirect()->route('employees.index')->with('success', 'Employee added.');
     }
 
+    public function showEmployee(Employee $employee)
+    {
+        $requiredDocs = Employee::requiredDocuments();
+        $docs = $employee->documents ?? [];
+
+        return view('pages.employee_profile', compact('employee', 'requiredDocs', 'docs'));
+    }
+
+    public function updateEmployeeDocuments(Request $request, Employee $employee)
+    {
+        $requiredDocs = Employee::requiredDocuments();
+        $submitted = $request->input('docs', []);
+        $updated = [];
+        foreach (array_keys($requiredDocs) as $key) {
+            $updated[$key] = in_array($key, $submitted, true);
+        }
+
+        $employee->update(['documents' => $updated]);
+
+        return back()->with('success', 'Employee document checklist updated.');
+    }
+
     public function attendance()
     {
         $records = AttendanceRecord::with('employee')->orderBy('id')->get();
