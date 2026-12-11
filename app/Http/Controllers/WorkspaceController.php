@@ -135,6 +135,19 @@ class WorkspaceController extends Controller
         return redirect()->route('ai.assistant');
     }
 
+    public function printReport()
+    {
+        return view('ai.report', [
+            'empCount' => Employee::count(),
+            'lateCount' => AttendanceRecord::where('status', 'late')->count(),
+            'pendingLeave' => LeaveRequest::where('status', 'pending')->count(),
+            'pipeline' => number_format(CrmDeal::whereNotIn('stage', ['Won', 'Lost'])->sum('amount_lakh'), 1),
+            'won' => number_format(CrmDeal::where('stage', 'Won')->sum('amount_lakh'), 1),
+            'pendingAi' => AiApproval::where('status', 'pending')->count(),
+            'departments' => Employee::selectRaw('department, count(*) as total')->groupBy('department')->get(),
+        ]);
+    }
+
     public function announcements()
     {
         $announcements = [

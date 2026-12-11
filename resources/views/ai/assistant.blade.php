@@ -58,7 +58,7 @@
                             <div><strong>NEXORA AI:</strong> {{ $m->content }}</div>
                             @if($m->report_html)
                                 {!! $m->report_html !!}
-                                <button type="button" onclick="window.print()" class="btn" style="height:32px;padding:0 12px;font-size:12px;margin-top:10px">🖨️ Print / Save PDF Report</button>
+                                <a href="{{ route('ai.report') }}" target="_blank" class="btn" style="height:32px;padding:0 12px;font-size:12px;margin-top:10px">🖨️ Open Clean PDF Report</a>
                             @endif
                         </div>
                     @endif
@@ -134,7 +134,7 @@
         aiMsg.className = 'card';
         aiMsg.style.cssText = 'padding:16px;font-size:14px;line-height:1.6';
         aiMsg.innerHTML = '<div><strong>NEXORA AI:</strong> ' + m.content.replace(/</g, '&lt;') + '</div>'
-            + (m.report_html ? m.report_html + '<button type="button" onclick="window.print()" class="btn" style="height:32px;padding:0 12px;font-size:12px;margin-top:10px">🖨️ Print / Save PDF Report</button>' : '');
+            + (m.report_html ? m.report_html + '<a href="{{ route('ai.report') }}" target="_blank" class="btn" style="height:32px;padding:0 12px;font-size:12px;margin-top:10px">🖨️ Open Clean PDF Report</a>' : '');
         box.appendChild(aiMsg);
 
         const tc = document.getElementById('tools-count');

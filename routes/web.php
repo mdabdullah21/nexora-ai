@@ -41,6 +41,7 @@ Route::get('/reports', [NexoraController::class, 'reports'])->name('reports.inde
 Route::get('/ai/assistant', [WorkspaceController::class, 'assistant'])->name('ai.assistant');
 Route::post('/ai/assistant/send', [WorkspaceController::class, 'sendAssistantMessage'])->name('ai.assistant.send');
 Route::post('/ai/assistant/clear', [WorkspaceController::class, 'clearAssistant'])->name('ai.assistant.clear');
+Route::get('/ai/report', [WorkspaceController::class, 'printReport'])->name('ai.report');
 Route::get('/ai/approvals', [NexoraController::class, 'approvals'])->name('ai.approvals');
 Route::post('/ai/approvals/{approval}', [NexoraController::class, 'updateApproval'])->name('ai.approvals.update');
 
