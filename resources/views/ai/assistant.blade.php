@@ -5,7 +5,7 @@
 @section('content')
     <div style="display:grid;grid-template-columns:220px minmax(0,1fr) 250px;gap:18px;align-items:start">
         {{-- Left: Chat History --}}
-        <aside class="card" style="padding:14px;display:flex;flex-direction:column;gap:12px;position:static;height:auto">
+        <div class="card" style="padding:14px;display:flex;flex-direction:column;gap:12px;position:sticky;top:84px">
             <button type="button" onclick="resetChat()" class="btn btn-p" style="width:100%;justify-content:center;height:38px">+ New chat</button>
             <div class="lbl" style="font-size:11px;margin-top:4px">Today</div>
             <div style="display:flex;flex-direction:column;gap:4px;font-size:13px">
@@ -18,7 +18,7 @@
                 <div style="padding:6px 10px">Leave policy questions</div>
                 <div style="padding:6px 10px">Hiring plan for Q1</div>
             </div>
-        </aside>
+        </div>
 
         {{-- Center: Interactive Chat --}}
         <section style="display:flex;flex-direction:column;gap:14px;font-family:'Noto Sans Bengali',Inter,sans-serif">
@@ -49,7 +49,7 @@
             </div>
 
             {{-- Sticky Bottom Prompt Chips & Input Bar --}}
-            <div style="position:sticky;bottom:0;z-index:10;background:inherit;padding:10px 0 6px;display:flex;flex-direction:column;gap:10px">
+            <div style="position:sticky;bottom:0;z-index:10;background:#F6F7F9;padding:10px 0 6px;display:flex;flex-direction:column;gap:10px">
                 <div style="display:flex;gap:8px;flex-wrap:wrap">
                     @foreach(['Generate November performance report', 'Which projects are at risk?', 'আজকের মিটিং নোট সারাংশ করো', 'Who is close to burnout?'] as $chip)
                         <button type="button" onclick="sendPrompt(@json($chip))" class="btn" style="height:32px;padding:0 12px;font-size:12px;border-radius:999px">{{ $chip }}</button>
@@ -64,7 +64,7 @@
         </section>
 
         {{-- Right: Data Access & Tools --}}
-        <aside style="display:flex;flex-direction:column;gap:14px;position:static;height:auto">
+        <div style="display:flex;flex-direction:column;gap:14px;position:sticky;top:84px">
             <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:8px;font-size:13px">
                 <div class="lbl">Data Access</div>
                 <div style="color:#047857">✓ KPI &amp; performance</div>
@@ -88,7 +88,7 @@
                 <code style="padding:4px 8px;border-radius:6px;background:#F8F9FB">getOverdueTasks(team=B)</code>
                 <code style="padding:4px 8px;border-radius:6px;background:#F8F9FB">getReportData(attendance)</code>
             </div>
-        </aside>
+        </div>
     </div>
 @endsection
 
