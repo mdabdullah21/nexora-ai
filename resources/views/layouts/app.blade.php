@@ -24,10 +24,14 @@
         td{padding:11px 14px;border-bottom:1px solid #F0F1F5;font-size:13px}
         @keyframes fadeSlideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
         @keyframes barGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-        .card{transition:transform .22s cubic-bezier(.16,1,.3,1),box-shadow .22s cubic-bezier(.16,1,.3,1);animation:fadeSlideUp .45s cubic-bezier(.16,1,.3,1) both}
-        .card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,23,42,.06)}
-        .btn{transition:transform .16s ease,background .16s ease,box-shadow .16s ease}
+        .card{transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s cubic-bezier(.16,1,.3,1),border-color .25s ease;animation:fadeSlideUp .45s cubic-bezier(.16,1,.3,1) both}
+        .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(79,70,229,.12);border-color:#C7D2FE}
+        .btn{transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+        .btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(15,23,42,.08)}
+        .btn-p:hover{box-shadow:0 8px 20px rgba(79,70,229,.32)}
         .btn:active{transform:scale(.97)}
+        aside a{transition:transform .18s ease,background-color .2s ease,color .2s ease}
+        aside a:hover{transform:translateX(4px)}
         .anim-bar{transform-origin:left;animation:barGrow .85s cubic-bezier(.16,1,.3,1) both}
         body,aside,header,.card,.btn,a,input,select,th,td{transition:background-color .35s ease,color .35s ease,border-color .35s ease}
         html.dark body{background:#0B1020;color:#E2E8F0}
