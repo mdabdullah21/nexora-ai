@@ -6,7 +6,10 @@
     <div style="display:grid;grid-template-columns:220px minmax(0,1fr) 250px;gap:18px;align-items:start">
         {{-- Left: Chat History --}}
         <div class="card" style="padding:14px;display:flex;flex-direction:column;gap:12px;position:sticky;top:84px">
-            <button type="button" onclick="resetChat()" class="btn btn-p" style="width:100%;justify-content:center;height:38px">+ New chat</button>
+            <form method="POST" action="{{ route('ai.assistant.clear') }}">
+                @csrf
+                <button type="submit" class="btn btn-p" style="width:100%;justify-content:center;height:38px">+ New chat</button>
+            </form>
             <div class="lbl" style="font-size:11px;margin-top:4px">Today</div>
             <div style="display:flex;flex-direction:column;gap:4px;font-size:13px">
                 <div style="padding:8px 10px;border-radius:8px;background:#EEF0FF;color:#4338CA;font-weight:600">কোন টিম পিছিয়ে আছে?</div>
@@ -46,6 +49,20 @@
                         <a href="{{ route('ai.approvals') }}" class="btn btn-p" style="height:34px;padding:0 14px;font-size:13px">Review plan</a>
                     </div>
                 </div>
+
+                @foreach($messages as $m)
+                    @if($m->role === 'user')
+                        <div style="align-self:flex-end;max-width:78%;padding:11px 15px;border-radius:14px 14px 4px 14px;background:#4F46E5;color:#fff;font-size:14px">{{ $m->content }}</div>
+                    @else
+                        <div class="card" style="padding:16px;font-size:14px;line-height:1.6">
+                            <div><strong>NEXORA AI:</strong> {{ $m->content }}</div>
+                            @if($m->report_html)
+                                {!! $m->report_html !!}
+                                <button type="button" onclick="window.print()" class="btn" style="height:32px;padding:0 12px;font-size:12px;margin-top:10px">🖨️ Print / Save PDF Report</button>
+                            @endif
+                        </div>
+                    @endif
+                @endforeach
             </div>
 
             {{-- Sticky Bottom Prompt Chips & Input Bar --}}
@@ -94,25 +111,35 @@
 
 @push('scripts')
 <script>
-    function sendPrompt(text) {
+    async function sendPrompt(text) {
         const box = document.getElementById('chat-box');
         const userMsg = document.createElement('div');
         userMsg.style.cssText = 'align-self:flex-end;max-width:78%;padding:11px 15px;border-radius:14px 14px 4px 14px;background:#4F46E5;color:#fff;font-size:14px';
         userMsg.textContent = text;
         box.appendChild(userMsg);
 
+        const res = await fetch('{{ route('ai.assistant.send') }}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({ message: text })
+        });
+        const data = await res.json();
+        const m = data.message;
+
         const aiMsg = document.createElement('div');
         aiMsg.className = 'card';
         aiMsg.style.cssText = 'padding:16px;font-size:14px;line-height:1.6';
-        aiMsg.innerHTML = '<strong>NEXORA AI:</strong> Analyzing live workspace data for <em>"' + text.replace(/</g, '&lt;') + '"</em>… Team B currently has 9 overdue tasks, 10 employees are tracked, and 3 AI proposals are awaiting approval.';
+        aiMsg.innerHTML = '<div><strong>NEXORA AI:</strong> ' + m.content.replace(/</g, '&lt;') + '</div>'
+            + (m.report_html ? m.report_html + '<button type="button" onclick="window.print()" class="btn" style="height:32px;padding:0 12px;font-size:12px;margin-top:10px">🖨️ Print / Save PDF Report</button>' : '');
         box.appendChild(aiMsg);
 
         const tc = document.getElementById('tools-count');
         tc.textContent = Number(tc.textContent) + 1;
         aiMsg.scrollIntoView({ behavior: 'smooth', block: 'end' });
-    }
-    function resetChat() {
-        document.getElementById('chat-box').innerHTML = '';
     }
 </script>
 @endpush

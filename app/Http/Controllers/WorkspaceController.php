@@ -2,7 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AiApproval;
+use App\Models\AiMessage;
+use App\Models\AttendanceRecord;
+use App\Models\CrmDeal;
 use App\Models\Employee;
+use App\Models\LeaveRequest;
+use Illuminate\Http\Request;
 
 class WorkspaceController extends Controller
 {
@@ -79,7 +85,54 @@ class WorkspaceController extends Controller
 
     public function assistant()
     {
-        return view('ai.assistant');
+        $messages = AiMessage::orderBy('id')->get();
+        return view('ai.assistant', compact('messages'));
+    }
+
+    public function sendAssistantMessage(Request $request)
+    {
+        $data = $request->validate(['message' => 'required|string|max:2000']);
+        $prompt = trim($data['message']);
+
+        AiMessage::create(['role' => 'user', 'content' => $prompt]);
+
+        $empCount = Employee::count();
+        $pendingLeave = LeaveRequest::where('status', 'pending')->count();
+        $pipeline = number_format(CrmDeal::whereNotIn('stage', ['Won', 'Lost'])->sum('amount_lakh'), 1);
+        $won = number_format(CrmDeal::where('stage', 'Won')->sum('amount_lakh'), 1);
+        $pendingAi = AiApproval::where('status', 'pending')->count();
+        $lateCount = AttendanceRecord::where('status', 'late')->count();
+
+        $lower = mb_strtolower($prompt);
+        $isReport = str_contains($lower, 'report') || str_contains($lower, 'doc') || str_contains($lower, 'রিপোর্ট') || str_contains($lower, 'সারাংশ');
+
+        $reportHtml = null;
+        if ($isReport) {
+            $reply = "আপনার অনুরোধ অনুযায়ী লাইভ ডাটাবেস থেকে **NEXORA AI Executive Report** তৈরি করা হয়েছে। নিচে সারসংক্ষেপ দেওয়া হলো এবং আপনি এটি প্রিন্ট বা সেভ করতে পারবেন।";
+            $reportHtml = "<div style='margin-top:10px;padding:12px;border:1px solid #E6E8EE;border-radius:10px;background:#FAFBFC;font-size:13px'>"
+                . "<strong>📊 NEXORA AI — Live Executive Report</strong><br>"
+                . "• Total Employees: <strong>{$empCount}</strong> (Late today: {$lateCount})<br>"
+                . "• Pending Leave Requests: <strong>{$pendingLeave}</strong><br>"
+                . "• Open CRM Pipeline: <strong>৳ {$pipeline} L</strong> (Won: ৳ {$won} L)<br>"
+                . "• Pending AI Approvals: <strong>{$pendingAi}</strong>"
+                . "</div>";
+        } else {
+            $reply = "লাইভ ডাটাবেস অনুযায়ী বর্তমানে **{$empCount} জন এমপ্লয়ি**, **{$pendingLeave}টি পেন্ডিং লিভ**, **৳ {$pipeline} L** ওপেন CRM পাইপলাইন এবং **{$pendingAi}টি AI অ্যাপ্রুভাল** পেন্ডিং আছে। রিপোর্ট বা ডকুমেন্টেশন চাইলে লিখুন: *\"Generate performance report\"*।";
+        }
+
+        $aiMsg = AiMessage::create([
+            'role' => 'assistant',
+            'content' => $reply,
+            'report_html' => $reportHtml,
+        ]);
+
+        return response()->json(['message' => $aiMsg]);
+    }
+
+    public function clearAssistant()
+    {
+        AiMessage::truncate();
+        return redirect()->route('ai.assistant');
     }
 
     public function announcements()

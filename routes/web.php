@@ -39,6 +39,8 @@ Route::get('/kpi', [WorkspaceController::class, 'kpi'])->name('kpi.index');
 Route::get('/reports', [NexoraController::class, 'reports'])->name('reports.index');
 
 Route::get('/ai/assistant', [WorkspaceController::class, 'assistant'])->name('ai.assistant');
+Route::post('/ai/assistant/send', [WorkspaceController::class, 'sendAssistantMessage'])->name('ai.assistant.send');
+Route::post('/ai/assistant/clear', [WorkspaceController::class, 'clearAssistant'])->name('ai.assistant.clear');
 Route::get('/ai/approvals', [NexoraController::class, 'approvals'])->name('ai.approvals');
 Route::post('/ai/approvals/{approval}', [NexoraController::class, 'updateApproval'])->name('ai.approvals.update');
 
