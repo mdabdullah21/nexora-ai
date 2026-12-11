@@ -33,7 +33,7 @@ $nav = [
 ];
 @endphp
 
-<div style="padding:18px 14px;display:flex;flex-direction:column;gap:18px;min-height:100vh;box-sizing:border-box">
+<div style="padding:18px 14px;display:flex;flex-direction:column;gap:16px;min-height:100vh;box-sizing:border-box">
     <a href="{{ route('dashboard') }}" style="display:flex;align-items:center;gap:10px;padding:0 6px;color:#0F172A">
         <svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true">
             <rect width="34" height="34" rx="9" fill="#4F46E5"></rect>
@@ -46,21 +46,30 @@ $nav = [
         </div>
     </a>
 
-    <div style="flex:1;display:flex;flex-direction:column;gap:14px">
+    <div style="flex:1;display:flex;flex-direction:column;gap:6px">
         @foreach($nav as $section)
-            <div style="display:flex;flex-direction:column;gap:2px">
-                <div class="lbl" style="padding:0 10px 4px;font-size:11px">{{ $section['group'] }}</div>
-                @foreach($section['items'] as $item)
-                    @php $isActive = ($active ?? '') === $item['key']; @endphp
-                    <a href="{{ $item['url'] }}"
-                       style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:9px;font-size:13.5px;font-weight:{{ $isActive ? '600' : '500' }};color:{{ $isActive ? '#4338CA' : '#3B4252' }};background:{{ $isActive ? '#EEF0FF' : 'transparent' }}">
-                        <span>{{ $item['label'] }}</span>
-                        @if(!empty($item['badge']))
-                            <span class="pill" style="background:{{ $isActive ? '#4F46E5' : '#EEF0FF' }};color:{{ $isActive ? '#fff' : '#4338CA' }};font-size:11px;padding:1px 7px">{{ $item['badge'] }}</span>
-                        @endif
-                    </a>
-                @endforeach
-            </div>
+            @php
+                $hasActive = collect($section['items'])->contains(fn ($i) => $i['key'] === ($active ?? ''));
+            @endphp
+            <details {{ $hasActive ? 'open' : '' }} style="border-radius:10px">
+                <summary style="list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:8px;user-select:none"
+                         onmouseover="this.style.background='#F6F7F9'" onmouseout="this.style.background='transparent'">
+                    <span class="lbl" style="font-size:11px">{{ $section['group'] }}</span>
+                    <span class="muted" style="font-size:11px">▾</span>
+                </summary>
+                <div style="display:flex;flex-direction:column;gap:2px;padding:2px 0 6px">
+                    @foreach($section['items'] as $item)
+                        @php $isActive = ($active ?? '') === $item['key']; @endphp
+                        <a href="{{ $item['url'] }}"
+                           style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:9px;font-size:13.5px;font-weight:{{ $isActive ? '600' : '500' }};color:{{ $isActive ? '#4338CA' : '#3B4252' }};background:{{ $isActive ? '#EEF0FF' : 'transparent' }}">
+                            <span>{{ $item['label'] }}</span>
+                            @if(!empty($item['badge']))
+                                <span class="pill" style="background:{{ $isActive ? '#4F46E5' : '#EEF0FF' }};color:{{ $isActive ? '#fff' : '#4338CA' }};font-size:11px;padding:1px 7px">{{ $item['badge'] }}</span>
+                            @endif
+                        </a>
+                    @endforeach
+                </div>
+            </details>
         @endforeach
     </div>
 
