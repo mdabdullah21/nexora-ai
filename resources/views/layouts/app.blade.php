@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>@yield('title', 'NEXORA AI')</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body{margin:0;background:#F6F7F9;font-family:Inter,system-ui,sans-serif;color:#0F172A}
+        a{color:#4F46E5;text-decoration:none}
+        a:hover{color:#3730A3}
+        .card{background:#fff;border:1px solid #E6E8EE;border-radius:14px;box-sizing:border-box}
+        .btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;font:600 14px Inter,sans-serif;border:1px solid #E6E8EE;background:#fff;color:#0F172A;cursor:pointer;box-sizing:border-box}
+        .btn-p{background:#4F46E5;border-color:#4F46E5;color:#fff}
+        .btn-p:hover{background:#4338CA;color:#fff}
+        .h{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-0.02em;margin:0}
+        .lbl{font-size:12px;font-weight:600;color:#5B6475;text-transform:uppercase;letter-spacing:.06em}
+        .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+        .muted{color:#5B6475}
+        table{border-collapse:collapse;width:100%}
+        th{text-align:left;font-size:12px;color:#5B6475;font-weight:600;padding:10px 14px;border-bottom:1px solid #E6E8EE;background:#FAFBFC;white-space:nowrap}
+        td{padding:11px 14px;border-bottom:1px solid #F0F1F5;font-size:13px}
+    </style>
+    @stack('styles')
+</head>
+<body>
+    <div style="display:flex;flex-wrap:wrap;min-height:100vh;background:#F6F7F9">
+        <aside style="flex:1 1 248px;max-width:248px;background:#FFFFFF;border-right:1px solid #E6E8EE">
+            @include('partials.sidebar', ['active' => $active ?? 'dashboard'])
+        </aside>
+        <div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+            @include('partials.topbar', ['initials' => $initials ?? 'FA'])
+            <main style="padding:28px;display:flex;flex-direction:column;gap:20px;width:100%;max-width:1240px;box-sizing:border-box">
+                @yield('content')
+            </main>
+        </div>
+    </div>
+    @stack('scripts')
+</body>
+</html>
