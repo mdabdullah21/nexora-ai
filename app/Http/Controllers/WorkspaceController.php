@@ -1,0 +1,108 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Employee;
+
+class WorkspaceController extends Controller
+{
+    public function projects()
+    {
+        $projects = [
+            ['name' => 'Project Atlas (Shwapno)', 'lead' => 'Nasim Ahmed', 'team' => 'Team B', 'progress' => 74, 'due' => '18 Dec', 'status' => 'At risk', 'bg' => '#FEF2F2', 'fg' => '#B91C1C'],
+            ['name' => 'BRAC Learning LMS Revamp', 'lead' => 'Tahmid Chowdhury', 'team' => 'Team A', 'progress' => 88, 'due' => '22 Dec', 'status' => 'On track', 'bg' => '#ECFDF5', 'fg' => '#047857'],
+            ['name' => 'bKash Merchant Settlement', 'lead' => 'Sabbir Rahman', 'team' => 'Team B', 'progress' => 62, 'due' => '28 Dec', 'status' => 'On track', 'bg' => '#ECFDF5', 'fg' => '#047857'],
+            ['name' => 'Aarong B2B Ordering Portal', 'lead' => 'Nusrat Jahan', 'team' => 'Design', 'progress' => 45, 'due' => '5 Jan', 'status' => 'In progress', 'bg' => '#EEF0FF', 'fg' => '#4338CA'],
+            ['name' => 'Internal HR & Payroll v2', 'lead' => 'Farhana Akter', 'team' => 'HR & Admin', 'progress' => 92, 'due' => '15 Dec', 'status' => 'Review', 'bg' => '#FFFBEB', 'fg' => '#B45309'],
+        ];
+
+        return view('pages.projects', compact('projects'));
+    }
+
+    public function tasks()
+    {
+        $tasks = [
+            ['title' => 'Checkout API with bKash payment', 'project' => 'Project Atlas', 'assignee' => 'Nasim Ahmed', 'priority' => 'High', 'due' => '3 Dec', 'status' => 'Overdue'],
+            ['title' => 'Crash on Android 11 login', 'project' => 'Project Atlas', 'assignee' => 'Sabbir Rahman', 'priority' => 'High', 'due' => '2 Dec', 'status' => 'Overdue'],
+            ['title' => 'Order status webhooks', 'project' => 'Project Atlas', 'assignee' => 'Lamia Sultana', 'priority' => 'Medium', 'due' => '4 Dec', 'status' => 'In progress'],
+            ['title' => 'Promo code validation', 'project' => 'Project Atlas', 'assignee' => 'Tahmid Chowdhury', 'priority' => 'Medium', 'due' => '5 Dec', 'status' => 'In progress'],
+            ['title' => 'LMS course player UI', 'project' => 'BRAC Learning', 'assignee' => 'Nusrat Jahan', 'priority' => 'Low', 'due' => '12 Dec', 'status' => 'Review'],
+            ['title' => 'Attendance export CSV', 'project' => 'Internal HR v2', 'assignee' => 'Ruma Begum', 'priority' => 'Low', 'due' => '14 Dec', 'status' => 'Done'],
+        ];
+
+        return view('pages.tasks', compact('tasks'));
+    }
+
+    public function calendar()
+    {
+        $events = [
+            ['day' => 'Mon 1 Dec', 'time' => '10:00 AM', 'title' => 'Weekly Delivery Sync', 'tag' => 'Team B'],
+            ['day' => 'Tue 2 Dec', 'time' => '02:30 PM', 'title' => 'Tanvir Islam Probation Review', 'tag' => 'HR'],
+            ['day' => 'Wed 3 Dec', 'time' => '11:00 AM', 'title' => 'Shwapno Atlas Demo', 'tag' => 'Client'],
+            ['day' => 'Thu 4 Dec', 'time' => '04:00 PM', 'title' => 'Architecture & Security Review', 'tag' => 'Engineering'],
+            ['day' => 'Sun 7 Dec', 'time' => '09:30 AM', 'title' => 'Sprint Planning — December', 'tag' => 'All Teams'],
+        ];
+
+        return view('pages.calendar', compact('events'));
+    }
+
+    public function meetings()
+    {
+        $meetings = [
+            ['title' => 'Daily Standup — Team B', 'time' => '10:00 AM – 10:15 AM', 'host' => 'Nasim Ahmed', 'attendees' => '8 people', 'status' => 'Completed'],
+            ['title' => 'FinEdge BD Pricing Call', 'time' => '02:00 PM – 02:45 PM', 'host' => 'Tanvir Islam', 'attendees' => '4 people', 'status' => 'Upcoming'],
+            ['title' => 'HR Policy & Leave Review', 'time' => '04:00 PM – 04:30 PM', 'host' => 'Farhana Akter', 'attendees' => '3 people', 'status' => 'Upcoming'],
+            ['title' => 'Atlas QA Sign-off', 'time' => '05:00 PM – 05:30 PM', 'host' => 'Ruma Begum', 'attendees' => '5 people', 'status' => 'Scheduled'],
+        ];
+
+        return view('pages.meetings', compact('meetings'));
+    }
+
+    public function teams()
+    {
+        $teams = Employee::all()->groupBy('team');
+        return view('pages.teams', compact('teams'));
+    }
+
+    public function kpi()
+    {
+        $kpis = [
+            ['team' => 'Team A (Product)', 'lead' => 'Tahmid Chowdhury', 'delivery' => '91%', 'kpi' => '88%', 'status' => 'On target'],
+            ['team' => 'Team B (Delivery)', 'lead' => 'Nasim Ahmed', 'delivery' => '58%', 'kpi' => '64%', 'status' => 'Needs attention'],
+            ['team' => 'Team C (Support)', 'lead' => 'Lamia Sultana', 'delivery' => '94%', 'kpi' => '91%', 'status' => 'Exceeding'],
+            ['team' => 'Sales & Growth', 'lead' => 'Tanvir Islam', 'delivery' => '82%', 'kpi' => '79%', 'status' => 'On target'],
+            ['team' => 'Design', 'lead' => 'Nusrat Jahan', 'delivery' => '89%', 'kpi' => '86%', 'status' => 'On target'],
+        ];
+
+        return view('pages.kpi', compact('kpis'));
+    }
+
+    public function assistant()
+    {
+        return view('ai.assistant');
+    }
+
+    public function announcements()
+    {
+        $announcements = [
+            ['title' => 'Trial 9:30 AM Monday flex start for Delivery', 'author' => 'Farhana Akter (HR)', 'date' => 'Today, 9:15 AM', 'body' => 'Starting next Monday, Delivery team members may check in up to 9:30 AM without late flags.'],
+            ['title' => 'Victory Day (16 Dec) Office Holiday', 'author' => 'HR & Admin', 'date' => 'Yesterday', 'body' => 'Meghna Digital Ltd. will remain closed on 16 December for Victory Day.'],
+            ['title' => 'Project Atlas Milestone 3 Demo', 'author' => 'Imran Hossain', 'date' => '28 Nov', 'body' => 'Client demo with Shwapno Retail is confirmed for 3 Dec at 11:00 AM.'],
+        ];
+
+        return view('pages.announcements', compact('announcements'));
+    }
+
+    public function notifications()
+    {
+        $notifications = [
+            ['title' => 'NEXORA AI proposed Action A-1042', 'time' => '10 mins ago', 'unread' => true],
+            ['title' => 'Sabbir Rahman requested 2 days Casual leave', 'time' => '1 hour ago', 'unread' => true],
+            ['title' => 'Ruma Begum requested 1 day Sick leave', 'time' => '2 hours ago', 'unread' => true],
+            ['title' => 'Aarong Wholesale follow-up is overdue', 'time' => 'Yesterday', 'unread' => false],
+            ['title' => 'Shila Das joined Support (Team C)', 'time' => '1 Dec', 'unread' => false],
+        ];
+
+        return view('pages.notifications', compact('notifications'));
+    }
+}
