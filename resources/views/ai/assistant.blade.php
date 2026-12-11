@@ -50,6 +50,26 @@
                     </div>
                 </div>
 
+                <div style="align-self:flex-end;max-width:78%;padding:11px 15px;border-radius:14px 14px 4px 14px;background:#4F46E5;color:#fff;font-size:14px">
+                    Show Team B's attendance trend for the last 3 months.
+                </div>
+
+                <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+                    <div style="font-size:14px;font-weight:600">Team B · weekly attendance, Sep – Nov</div>
+                    <div><span class="pill" style="background:#F1F5F9;color:#475569;font-size:11.5px">Report: attendance_trend · team=B · 12 weeks</span></div>
+                    <div style="display:flex;align-items:flex-end;gap:6px;height:105px;padding-top:8px">
+                        @foreach([84,78,92,84,72,78,60,66,78,84,78,92] as $idx => $h)
+                            <div style="flex:1;height:{{ $h }}%;border-radius:5px 5px 0 0;background:{{ $idx === 6 ? '#F59E0B' : '#4F46E5' }}"></div>
+                        @endforeach
+                    </div>
+                    <div style="display:flex;justify-content:space-between;font-size:11px" class="muted"><span>Sep W1</span><span>Oct W1</span><span>Nov W1</span><span>Nov W4</span></div>
+                    <div style="font-size:13px;line-height:1.55" class="muted">Attendance held between 90% and 94%. The dip in late October (89%) matches the Durga Puja week. It is not the cause of the KPI drop.</div>
+                    <div style="display:flex;gap:8px">
+                        <a href="{{ route('dashboard') }}" class="btn" style="height:32px;padding:0 12px;font-size:12px">Add to dashboard</a>
+                        <a href="{{ route('ai.report') }}" target="_blank" class="btn" style="height:32px;padding:0 12px;font-size:12px">Export PDF</a>
+                    </div>
+                </div>
+
                 @foreach($messages as $m)
                     @if($m->role === 'user')
                         <div style="align-self:flex-end;max-width:78%;padding:11px 15px;border-radius:14px 14px 4px 14px;background:#4F46E5;color:#fff;font-size:14px">{{ $m->content }}</div>
