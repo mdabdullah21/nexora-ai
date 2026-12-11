@@ -72,7 +72,10 @@
     @stack('scripts')
     <script>
         if (localStorage.getItem('nexora_theme') === 'dark') document.documentElement.classList.add('dark');
-        if (localStorage.getItem('nexora_sb') === '1') document.documentElement.classList.add('sb-collapsed');
+        if (localStorage.getItem('nexora_sb') === '1') {
+            document.documentElement.classList.add('sb-collapsed');
+            document.querySelectorAll('aside details').forEach(d => d.open = true);
+        }
         document.querySelectorAll('.card').forEach((el, i) => {
             el.style.animationDelay = Math.min(i * 55, 350) + 'ms';
         });
