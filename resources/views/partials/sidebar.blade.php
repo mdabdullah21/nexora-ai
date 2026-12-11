@@ -44,7 +44,7 @@ $nav = [
             <path d="M11 23V11l12 12V11" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
             <circle cx="26.5" cy="7.5" r="3" fill="#38BDF8"></circle>
         </svg>
-        <div style="display:flex;flex-direction:column;line-height:1.2">
+        <div class="sb-text" style="display:flex;flex-direction:column;line-height:1.2">
             <span class="h" style="font-size:17px;font-weight:700">NEXORA AI</span>
             <span class="muted" style="font-size:11px">Meghna Digital Ltd.</span>
         </div>
@@ -93,7 +93,7 @@ $nav = [
                                         @default <circle cx="12" cy="12" r="8"/>
                                     @endswitch
                                 </svg>
-                                <span>{{ $item['label'] }}</span>
+                                <span class="sb-text">{{ $item['label'] }}</span>
                             </span>
                             @if(!empty($item['badge']))
                                 <span class="pill" style="background:{{ $isActive ? '#4F46E5' : '#EEF0FF' }};color:{{ $isActive ? '#fff' : '#4338CA' }};font-size:11px;padding:1px 7px">{{ $item['badge'] }}</span>
@@ -107,7 +107,7 @@ $nav = [
 
     <a href="{{ auth()->check() ? route('profile') : route('login') }}" style="border:1px solid #E6E8EE;border-radius:12px;padding:10px;display:flex;align-items:center;gap:10px;background:#FAFBFC;color:#0F172A">
         <span style="width:32px;height:32px;border-radius:999px;background:#EEF0FF;color:#4338CA;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">{{ auth()->check() ? strtoupper(substr(auth()->user()->name, 0, 2)) : 'NA' }}</span>
-        <div style="display:flex;flex-direction:column;line-height:1.25">
+        <div class="sb-text" style="display:flex;flex-direction:column;line-height:1.25">
             <span style="font-size:13px;font-weight:600;color:#0F172A">{{ auth()->check() ? auth()->user()->name : 'Sign in' }}</span>
             <span class="muted" style="font-size:11px">{{ auth()->check() ? strtoupper(str_replace('_', ' ', auth()->user()->role)) : 'Guest · Click to login' }}</span>
         </div>
