@@ -2,104 +2,204 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AiApproval;
+use App\Models\AttendanceRecord;
+use App\Models\CrmDeal;
+use App\Models\Employee;
+use App\Models\LeaveRequest;
 use Illuminate\Http\Request;
 
 class NexoraController extends Controller
 {
     public function dashboard()
     {
+        $headcount = Employee::count();
+        $presentCount = AttendanceRecord::whereIn('status', ['present', 'late'])->count();
+        $lateCount = AttendanceRecord::where('status', 'late')->count();
+        $onLeaveCount = AttendanceRecord::where('status', 'on_leave')->count();
+        $absentCount = AttendanceRecord::where('status', 'absent')->count();
+        $pendingLeaveCount = LeaveRequest::where('status', 'pending')->count();
+        $probationCount = Employee::where('status', 'probation')->count();
+        $presentPct = $headcount > 0 ? round(($presentCount / $headcount) * 100) : 0;
+
         $stats = [
-            ['l' => 'Headcount', 'v' => '248', 'n' => '+6 this month', 'c' => '#0F172A'],
-            ['l' => 'Present today', 'v' => '89%', 'n' => '221 people', 'c' => '#047857'],
-            ['l' => 'On leave today', 'v' => '9', 'n' => 'All approved', 'c' => '#4338CA'],
-            ['l' => 'Pending leave', 'v' => '4', 'n' => 'Oldest: 2 days', 'c' => '#B45309'],
-            ['l' => 'Probation ending', 'v' => '3', 'n' => 'Reviews due this week', 'c' => '#0F172A'],
+            ['l' => 'Headcount', 'v' => (string) $headcount, 'n' => '+2 this month', 'c' => '#0F172A'],
+            ['l' => 'Present today', 'v' => $presentPct . '%', 'n' => $presentCount . ' people', 'c' => '#047857'],
+            ['l' => 'On leave today', 'v' => (string) $onLeaveCount, 'n' => 'Approved leave', 'c' => '#4338CA'],
+            ['l' => 'Pending leave', 'v' => (string) $pendingLeaveCount, 'n' => 'Waiting for HR', 'c' => '#B45309'],
+            ['l' => 'Probation ending', 'v' => (string) $probationCount, 'n' => 'Reviews due this week', 'c' => '#0F172A'],
         ];
 
-        $leave = [
-            ['i' => 'TC', 'n' => 'Tahmid Chowdhury', 't' => 'Team A', 'd' => '22 – 26 Dec · 5 days', 'type' => 'Annual'],
-            ['i' => 'RB', 'n' => 'Ruma Begum', 't' => 'Team B', 'd' => '30 Nov · 1 day', 'type' => 'Sick'],
-            ['i' => 'LS', 'n' => 'Lamia Sultana', 't' => 'Team C', 'd' => '4 Dec · 1 day', 'type' => 'Casual'],
-            ['i' => 'SR', 'n' => 'Sabbir Rahman', 't' => 'Team B', 'd' => '1 – 2 Dec · 2 days', 'type' => 'Casual'],
+        $leave = LeaveRequest::with('employee')
+            ->where('status', 'pending')
+            ->latest()
+            ->take(5)
+            ->get();
+
+        $deptCounts = Employee::selectRaw('department, count(*) as total')
+            ->groupBy('department')
+            ->orderByDesc('total')
+            ->get();
+        $maxDept = max(1, $deptCounts->max('total') ?? 1);
+
+        $departments = $deptCounts->map(fn ($d) => [
+            'n' => $d->department,
+            'v' => $d->total,
+            'w' => (int) round(($d->total / $maxDept) * 100),
+        ]);
+
+        $people = [
+            ['tag' => 'Probation', 'n' => 'Tanvir Islam', 'd' => 'Review due 2 Dec · Sales', 'bg' => '#EEF0FF', 'fg' => '#4338CA'],
+            ['tag' => 'Joining', 'n' => 'Shila Das', 'd' => 'Starts 1 Dec · Support', 'bg' => '#ECFDF5', 'fg' => '#047857'],
+            ['tag' => 'Anniversary', 'n' => 'Imran Hossain', 'd' => '6 years on 20 Nov', 'bg' => '#FFFBEB', 'fg' => '#B45309'],
+            ['tag' => 'No leave', 'n' => 'Nasim Ahmed', 'd' => 'Last leave: August', 'bg' => '#FEF2F2', 'fg' => '#B91C1C'],
         ];
 
-        $departments = [
-            ['n' => 'Product', 'v' => 42, 'w' => 100],
-            ['n' => 'Delivery', 'v' => 38, 'w' => 90],
-            ['n' => 'Support', 'v' => 36, 'w' => 86],
-            ['n' => 'Sales', 'v' => 29, 'w' => 69],
-            ['n' => 'Design', 'v' => 18, 'w' => 43],
-            ['n' => 'HR & Admin', 'v' => 14, 'w' => 33],
-        ];
-
-        return view('dashboard.hr', compact('stats', 'leave', 'departments'));
+        return view('dashboard.hr', compact(
+            'stats',
+            'leave',
+            'departments',
+            'people',
+            'presentCount',
+            'lateCount',
+            'onLeaveCount',
+            'absentCount'
+        ));
     }
 
     public function crm()
     {
-        $columns = [
-            ['n' => 'Lead', 'dot' => '#94A3B8', 'sum' => '৳ 9.5 L', 'deals' => [
-                ['co' => 'Pathao Foods', 'what' => 'Rider app maintenance', 'v' => '৳ 4.0 L', 'o' => 'TI', 'next' => 'Call due today', 'nc' => '#B45309'],
-                ['co' => 'Daraz Seller Hub', 'what' => 'Seller analytics', 'v' => '৳ 5.5 L', 'o' => 'TI', 'next' => null, 'nc' => ''],
-            ]],
-            ['n' => 'Contacted', 'dot' => '#0EA5E9', 'sum' => '৳ 7.2 L', 'deals' => [
-                ['co' => 'Grameen Kalyan', 'what' => 'Clinic booking system', 'v' => '৳ 7.2 L', 'o' => 'TR', 'next' => 'Follow up 2 Dec', 'nc' => '#5B6475'],
-            ]],
-            ['n' => 'Proposal', 'dot' => '#4F46E5', 'sum' => '৳ 18.4 L', 'deals' => [
-                ['co' => 'BRAC Learning', 'what' => 'LMS revamp', 'v' => '৳ 12.0 L', 'o' => 'TR', 'next' => 'Proposal sent 25 Nov', 'nc' => '#5B6475'],
-                ['co' => 'Aarong Wholesale', 'what' => 'B2B ordering portal', 'v' => '৳ 6.4 L', 'o' => 'TI', 'next' => 'Overdue follow-up', 'nc' => '#B91C1C'],
-            ]],
-            ['n' => 'Negotiation', 'dot' => '#7C3AED', 'sum' => '৳ 13.5 L', 'deals' => [
-                ['co' => 'FinEdge BD', 'what' => 'Phase 2: merchant loans', 'v' => '৳ 13.5 L', 'o' => 'TR', 'next' => 'Pricing call 1 Dec', 'nc' => '#5B6475'],
-            ]],
-            ['n' => 'Won', 'dot' => '#059669', 'sum' => '৳ 22.0 L', 'deals' => [
-                ['co' => 'Shwapno Retail', 'what' => 'Atlas Mobile App', 'v' => '৳ 15.0 L', 'o' => 'TR', 'next' => null, 'nc' => ''],
-                ['co' => 'Arong Crafts', 'what' => 'Website redesign', 'v' => '৳ 7.0 L', 'o' => 'TI', 'next' => null, 'nc' => ''],
-            ]],
-            ['n' => 'Lost', 'dot' => '#DC2626', 'sum' => '৳ 3.0 L', 'deals' => [
-                ['co' => 'Chaldal', 'what' => 'Warehouse dashboard', 'v' => '৳ 3.0 L', 'o' => 'TI', 'next' => 'Reason: budget', 'nc' => '#5B6475'],
-            ]],
+        $stages = [
+            'Lead' => '#94A3B8',
+            'Contacted' => '#0EA5E9',
+            'Proposal' => '#4F46E5',
+            'Negotiation' => '#7C3AED',
+            'Won' => '#059669',
+            'Lost' => '#DC2626',
         ];
 
-        return view('crm.index', compact('columns'));
+        $allDeals = CrmDeal::latest()->get();
+        $columns = collect($stages)->map(function ($dot, $stage) use ($allDeals) {
+            $deals = $allDeals->where('stage', $stage)->values();
+            $sum = $deals->sum('amount_lakh');
+            return [
+                'n' => $stage,
+                'dot' => $dot,
+                'sum' => '৳ ' . number_format($sum, 1) . ' L',
+                'deals' => $deals,
+            ];
+        })->values();
+
+        $openPipeline = $allDeals->whereNotIn('stage', ['Won', 'Lost'])->sum('amount_lakh');
+        $openCount = $allDeals->whereNotIn('stage', ['Won', 'Lost'])->count();
+        $wonSum = $allDeals->where('stage', 'Won')->sum('amount_lakh');
+        $wonCount = $allDeals->where('stage', 'Won')->count();
+
+        return view('crm.index', compact('columns', 'openPipeline', 'openCount', 'wonSum', 'wonCount'));
+    }
+
+    public function storeDeal(Request $request)
+    {
+        $data = $request->validate([
+            'company' => 'required|string|max:120',
+            'what' => 'required|string|max:160',
+            'stage' => 'required|in:Lead,Contacted,Proposal,Negotiation,Won,Lost',
+            'amount_lakh' => 'required|numeric|min:0.1',
+            'owner_initials' => 'nullable|string|max:4',
+            'next_step' => 'nullable|string|max:120',
+        ]);
+
+        $data['owner_initials'] = strtoupper($data['owner_initials'] ?: 'TR');
+        CrmDeal::create($data);
+
+        return redirect()->route('crm.index')->with('success', 'New deal added to ' . $data['stage'] . '.');
     }
 
     public function approvals(Request $request)
     {
-        $status = $request->session()->get('approval_status', 'pending');
+        $queue = AiApproval::orderBy('id')->get();
+        $selectedId = (int) $request->query('id', $queue->first()?->id ?? 0);
+        $selected = $queue->firstWhere('id', $selectedId) ?? $queue->first();
+        $waitingCount = $queue->where('status', 'pending')->count();
 
-        $plan = [
-            ['t' => 'Checkout API with bKash payment', 'f' => 'Nasim', 'fl' => '11 tasks', 'to' => 'Tahmid', 'nl' => '64%', 'd' => '3 Dec'],
-            ['t' => 'Crash on Android 11 login', 'f' => 'Sabbir', 'fl' => '8 tasks', 'to' => 'Tahmid', 'nl' => '71%', 'd' => '2 Dec'],
-            ['t' => 'Order status webhooks', 'f' => 'Nasim', 'fl' => '11 tasks', 'to' => 'Lamia', 'nl' => '58%', 'd' => '4 Dec'],
-            ['t' => 'Promo code validation', 'f' => 'Sabbir', 'fl' => '8 tasks', 'to' => 'Lamia', 'nl' => '66%', 'd' => '5 Dec'],
-        ];
-
-        return view('ai.approvals', compact('status', 'plan'));
+        return view('ai.approvals', compact('queue', 'selected', 'waitingCount'));
     }
 
-    public function updateApproval(Request $request)
+    public function updateApproval(Request $request, AiApproval $approval)
     {
         $action = $request->input('action', 'pending');
         if (in_array($action, ['approved', 'rejected', 'pending'], true)) {
-            $request->session()->put('approval_status', $action);
+            $approval->update(['status' => $action]);
         }
 
-        return redirect()->route('ai.approvals');
+        return redirect()->route('ai.approvals', ['id' => $approval->id]);
     }
 
-    public function module(string $section)
+    public function employees()
     {
-        $titles = [
-            'employees' => 'Employees',
-            'attendance' => 'Attendance',
-            'leave' => 'Leave Requests',
-            'reports' => 'Reports',
-        ];
+        $employees = Employee::orderBy('code')->get();
+        return view('pages.employees', compact('employees'));
+    }
 
-        return view('pages.module', [
-            'active' => $section,
-            'title' => $titles[$section] ?? ucfirst($section),
+    public function storeEmployee(Request $request)
+    {
+        $data = $request->validate([
+            'name' => 'required|string|max:120',
+            'department' => 'required|string|max:60',
+            'team' => 'nullable|string|max:60',
+            'role' => 'required|string|max:80',
+            'email' => 'required|email|unique:employees,email',
         ]);
+
+        $parts = preg_split('/\s+/', trim($data['name']));
+        $initials = strtoupper(substr($parts[0], 0, 1) . (isset($parts[1]) ? substr($parts[1], 0, 1) : ''));
+        $nextNum = 101 + Employee::count();
+
+        Employee::create([
+            'code' => 'E-' . $nextNum,
+            'name' => $data['name'],
+            'initials' => $initials ?: 'NX',
+            'department' => $data['department'],
+            'team' => $data['team'] ?: 'Team A',
+            'role' => $data['role'],
+            'email' => $data['email'],
+            'status' => 'active',
+            'joined_at' => now()->toDateString(),
+        ]);
+
+        return redirect()->route('employees.index')->with('success', 'Employee added.');
+    }
+
+    public function attendance()
+    {
+        $records = AttendanceRecord::with('employee')->orderBy('id')->get();
+        return view('pages.attendance', compact('records'));
+    }
+
+    public function leave()
+    {
+        $leaves = LeaveRequest::with('employee')->latest()->get();
+        $employees = Employee::orderBy('name')->get();
+        return view('pages.leave', compact('leaves', 'employees'));
+    }
+
+    public function updateLeave(Request $request, LeaveRequest $leave)
+    {
+        $status = $request->input('status');
+        if (in_array($status, ['approved', 'rejected', 'pending'], true)) {
+            $leave->update(['status' => $status]);
+        }
+        return back()->with('success', 'Leave request updated.');
+    }
+
+    public function reports()
+    {
+        $totalEmployees = Employee::count();
+        $totalDeals = CrmDeal::count();
+        $pipelineValue = CrmDeal::whereNotIn('stage', ['Lost'])->sum('amount_lakh');
+        $pendingApprovals = AiApproval::where('status', 'pending')->count();
+        $deptCounts = Employee::selectRaw('department, count(*) as total')->groupBy('department')->get();
+
+        return view('pages.reports', compact('totalEmployees', 'totalDeals', 'pipelineValue', 'pendingApprovals', 'deptCounts'));
     }
 }
