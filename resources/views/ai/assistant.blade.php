@@ -48,18 +48,19 @@
                 </div>
             </div>
 
-            {{-- Quick Prompt Chips --}}
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-                @foreach(['Generate November performance report', 'Which projects are at risk?', 'আজকের মিটিং নোট সারাংশ করো', 'Who is close to burnout?'] as $chip)
-                    <button type="button" onclick="sendPrompt(@json($chip))" class="btn" style="height:32px;padding:0 12px;font-size:12px;border-radius:999px">{{ $chip }}</button>
-                @endforeach
-            </div>
+            {{-- Sticky Bottom Prompt Chips & Input Bar --}}
+            <div style="position:sticky;bottom:0;z-index:10;background:inherit;padding:10px 0 6px;display:flex;flex-direction:column;gap:10px">
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                    @foreach(['Generate November performance report', 'Which projects are at risk?', 'আজকের মিটিং নোট সারাংশ করো', 'Who is close to burnout?'] as $chip)
+                        <button type="button" onclick="sendPrompt(@json($chip))" class="btn" style="height:32px;padding:0 12px;font-size:12px;border-radius:999px">{{ $chip }}</button>
+                    @endforeach
+                </div>
 
-            {{-- Input Bar --}}
-            <form onsubmit="event.preventDefault(); const i=document.getElementById('ai-input'); if(i.value.trim()){ sendPrompt(i.value.trim()); i.value=''; }" class="card" style="padding:12px;display:flex;gap:10px;align-items:center">
-                <input id="ai-input" type="text" placeholder="Ask about your teams, projects, attendance or KPIs... (বাংলাতেও লিখতে পারেন)" style="flex:1;height:40px;padding:0 12px;border:1px solid #E6E8EE;border-radius:10px;font-size:13.5px">
-                <button type="submit" class="btn btn-p" style="height:40px;padding:0 18px">Send</button>
-            </form>
+                <form onsubmit="event.preventDefault(); const i=document.getElementById('ai-input'); if(i.value.trim()){ sendPrompt(i.value.trim()); i.value=''; }" class="card" style="padding:12px;display:flex;gap:10px;align-items:center">
+                    <input id="ai-input" type="text" placeholder="Ask about your teams, projects, attendance or KPIs... (বাংলাতেও লিখতে পারেন)" style="flex:1;height:40px;padding:0 12px;border:1px solid #E6E8EE;border-radius:10px;font-size:13.5px">
+                    <button type="submit" class="btn btn-p" style="height:40px;padding:0 18px">Send</button>
+                </form>
+            </div>
         </section>
 
         {{-- Right: Data Access & Tools --}}
